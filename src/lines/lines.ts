@@ -1,7 +1,12 @@
 import type { Bus } from '../feed/parseVehiclePositions';
 import data from './lines.json';
 
-export type Line = { code: string; name: string };
+export type Line = {
+  code: string;
+  name: string;
+  /** Main destination of direction 0 and of direction 1. */
+  destinations: string[];
+};
 export type LineStatus = Line & { busCount: number };
 
 /** Every known line plus any unknown one that has buses running, by code. */
@@ -12,7 +17,7 @@ export function linesWithBusCount(buses: Bus[], known: Line[] = data): LineStatu
   const knownCodes = new Set(known.map((line) => line.code));
   const unknown = [...counts.keys()]
     .filter((code) => !knownCodes.has(code))
-    .map((code) => ({ code, name: '' }));
+    .map((code) => ({ code, name: '', destinations: [] }));
 
   return [...known, ...unknown]
     .map((line) => ({ ...line, busCount: counts.get(line.code) ?? 0 }))

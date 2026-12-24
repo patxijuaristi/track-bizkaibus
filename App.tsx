@@ -1,51 +1,107 @@
+import { getLocales } from 'expo-localization';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
+import { BusMap } from './src/components/BusMap';
+import { LinePicker } from './src/components/LinePicker';
+import { StatusPanel } from './src/components/StatusPanel';
 import { createFeedClient } from './src/feed/feedClient';
-import type { VehiclePositions } from './src/feed/parseVehiclePositions';
+import { usePositions } from './src/feed/usePositions';
+import { messages, pickLanguage, type Language } from './src/i18n/messages';
 import { linesWithBusCount } from './src/lines/lines';
+import { loadPreferences, saveLanguage, saveLine } from './src/preferences/preferences';
 
 const loadPositions = createFeedClient();
 
-// Temporary screen to check the data on a phone. Phase 2 replaces it with the map.
+const phoneLanguage = () => pickLanguage(getLocales().map((locale) => locale.languageCode));
+
 export default function App() {
-  const [positions, setPositions] = useState<VehiclePositions | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [ready, setReady] = useState(false);
+  const [line, setLine] = useState<string | null>(null);
+  const [language, setLanguage] = useState<Language>(phoneLanguage);
+  const [panelHeight, setPanelHeight] = useState(0);
+  const { positions, error, checkedAt, refresh } = usePositions(loadPositions);
 
   useEffect(() => {
-    loadPositions().then(setPositions, (reason) => setError(String(reason)));
+    loadPreferences().then((saved) => {
+      setLine(saved.line);
+      if (saved.language) setLanguage(saved.language);
+      setReady(true);
+    });
   }, []);
 
-  const status =
-    error ??
-    (positions
-      ? `${positions.buses.length} autobuses · ${positions.buses[0]?.recordedAt.toLocaleTimeString() ?? '-'}`
-      : 'Cargando…');
+  const lines = useMemo(() => linesWithBusCount(positions?.buses ?? []), [positions]);
+  const buses = useMemo(
+    () => (positions?.buses ?? []).filter((bus) => bus.line === line),
+    [positions, line],
+  );
+
+  const destinations = lines.find(({ code }) => code === line)?.destinations ?? [];
+  const text = messages[language];
+  const otherLanguage: Language = language === 'es' ? 'eu' : 'es';
 
   return (
-    <View style={styles.container}>
+    <SafeAreaProvider>
       <StatusBar style="dark" />
-      <Text style={styles.status}>{status}</Text>
-      <FlatList
-        data={positions ? linesWithBusCount(positions.buses) : []}
-        keyExtractor={(line) => line.code}
-        renderItem={({ item }) => (
-          <Text style={styles.line}>
-            {item.code} {item.name} ({item.busCount})
-          </Text>
+      <SafeAreaView style={styles.screen}>
+        {ready && (
+          <>
+            <View style={styles.header}>
+              <LinePicker
+                lines={lines}
+                selected={line}
+                label={text.line}
+                placeholder={text.chooseLine}
+                onSelect={(code) => {
+                  setLine(code);
+                  saveLine(code);
+                }}
+              />
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={otherLanguage === 'eu' ? 'Euskara' : 'Castellano'}
+                onPress={() => {
+                  setLanguage(otherLanguage);
+                  saveLanguage(otherLanguage);
+                }}
+                style={styles.language}
+              >
+                <Text style={styles.languageText}>{otherLanguage.toUpperCase()}</Text>
+              </Pressable>
+            </View>
+            {/* The panel lies over the map: resizing the map can turn it black. */}
+            <View style={styles.content}>
+              <BusMap line={line} buses={buses} busTitle={text.bus} bottomInset={panelHeight} />
+              <View
+                style={styles.panel}
+                onLayout={(event) => setPanelHeight(event.nativeEvent.layout.height)}
+              >
+                <StatusPanel
+                  language={language}
+                  line={line}
+                  buses={buses}
+                  destinations={destinations}
+                  positions={positions}
+                  error={error}
+                  now={checkedAt}
+                  onRetry={refresh}
+                />
+              </View>
+            </View>
+          </>
         )}
-      />
-      <Text style={styles.source}>
-        Datos: Consorcio de Transportes de Bizkaia (CC BY 4.0), modificados
-      </Text>
-    </View>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff', paddingTop: 56, paddingBottom: 48, paddingHorizontal: 16 },
-  status: { fontSize: 18, fontWeight: 'bold', marginBottom: 12 },
-  line: { fontSize: 15, paddingVertical: 6 },
-  source: { fontSize: 12, color: '#555', marginTop: 8 },
+  screen: { flex: 1, backgroundColor: '#fff' },
+  header: { flexDirection: 'row', alignItems: 'center', paddingLeft: 8 },
+  content: { flex: 1 },
+  panel: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: '#fff' },
+  language: { minWidth: 56, minHeight: 56, alignItems: 'center', justifyContent: 'center' },
+  languageText: { fontSize: 15, fontWeight: '700', color: '#01573c' },
 });

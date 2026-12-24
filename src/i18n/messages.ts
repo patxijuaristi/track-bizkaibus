@@ -1,0 +1,57 @@
+export type Language = 'es' | 'eu';
+
+type Messages = {
+  line: string;
+  chooseLine: string;
+  loading: string;
+  noBuses: (line: string) => string;
+  positions: (time: string, minutes: number) => string;
+  oldPositions: (time: string, minutes: number) => string;
+  connectionError: string;
+  formatError: string;
+  retry: string;
+  bus: (id: string) => string;
+  unknownDirection: string;
+  source: string;
+};
+
+export const messages: Record<Language, Messages> = {
+  es: {
+    line: 'Línea',
+    chooseLine: 'Elige una línea',
+    loading: 'Cargando autobuses…',
+    noBuses: (line) => `Ahora no hay autobuses de la línea ${line}`,
+    positions: (time, minutes) => `Posiciones de las ${time} (hace ${minutes} min)`,
+    oldPositions: (time, minutes) => `Posiciones antiguas, de las ${time} (hace ${minutes} min)`,
+    connectionError: 'No se han podido actualizar los datos. Comprueba la conexión.',
+    formatError: 'La app no puede leer los datos recibidos de Bizkaibus.',
+    retry: 'Reintentar',
+    bus: (id) => `Autobús ${id}`,
+    unknownDirection: 'Sentido desconocido',
+    source: 'Datos: Consorcio de Transportes de Bizkaia · CC BY 4.0 · modificados',
+  },
+  eu: {
+    line: 'Linea',
+    chooseLine: 'Aukeratu linea bat',
+    loading: 'Autobusak kargatzen…',
+    noBuses: (line) => `Une honetan ez dago ${line} lineako autobusik`,
+    positions: (time, minutes) => `Posizioen ordua: ${time} (duela ${minutes} min)`,
+    oldPositions: (time, minutes) => `Posizio zaharrak. Ordua: ${time} (duela ${minutes} min)`,
+    connectionError: 'Ezin izan dira datuak eguneratu. Egiaztatu konexioa.',
+    formatError: 'Aplikazioak ezin ditu irakurri Bizkaibusetik jasotako datuak.',
+    retry: 'Saiatu berriro',
+    bus: (id) => `${id} autobusa`,
+    unknownDirection: 'Norabide ezezaguna',
+    source: 'Datuak: Bizkaiko Garraio Partzuergoa · CC BY 4.0 · eraldatuak',
+  },
+};
+
+/** First supported language in the phone's list, or Spanish. */
+export function pickLanguage(codes: (string | null)[]): Language {
+  return codes.find((code): code is Language => code === 'es' || code === 'eu') ?? 'es';
+}
+
+export function formatTime(date: Date): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
