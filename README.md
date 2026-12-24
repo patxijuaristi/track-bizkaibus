@@ -7,7 +7,7 @@ A simple Android app: choose a Bizkaibus line and see where its buses are on a m
 - Updates by itself while the app is open.
 - Available in Spanish and Basque.
 
-**Status:** in development. It runs in Expo Go; there is no installable APK yet.
+It runs in Expo Go, or as an APK that you build yourself (see below).
 
 This is an unofficial project, not affiliated with Bizkaibus or the Consorcio de Transportes de Bizkaia.
 
