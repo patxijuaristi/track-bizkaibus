@@ -19,16 +19,18 @@ jest.mock('react-native-maps', () => {
     useEffect(() => onMapReady(), []);
     return <View>{children}</View>;
   };
-  const Marker = ({ title }: any) => <Text>{title}</Text>;
+  const Marker = ({ title, description, pinColor }: any) => (
+    <Text>{`${pinColor} ${title} ${description}`}</Text>
+  );
   return { __esModule: true, default: MapView, Marker, PROVIDER_GOOGLE: 'google' };
 });
 
-const activity = (line: string, id: string) => {
+const activity = (variant: string, id: string) => {
   const time = new Date().toISOString();
-  return `<VehicleActivity><MonitoredVehicleJourney><VehicleLocation><Longitude>-3</Longitude><Latitude>43.3</Latitude></VehicleLocation><LocationRecordedAtTime>${time}</LocationRecordedAtTime><VehicleJourneyRef>trp_${line}_1</VehicleJourneyRef><VehicleRef>${id}</VehicleRef></MonitoredVehicleJourney></VehicleActivity>`;
+  return `<VehicleActivity><MonitoredVehicleJourney><VehicleLocation><Longitude>-3</Longitude><Latitude>43.3</Latitude></VehicleLocation><LocationRecordedAtTime>${time}</LocationRecordedAtTime><VehicleJourneyRef>trp_${variant}_X</VehicleJourneyRef><VehicleRef>${id}</VehicleRef></MonitoredVehicleJourney></VehicleActivity>`;
 };
 const feed = () =>
-  `<Siri><ServiceDelivery><VehicleMonitoringDelivery>${activity('A3411', '1111')}${activity('A0651', '2222')}</VehicleMonitoringDelivery></ServiceDelivery></Siri>`;
+  `<Siri><ServiceDelivery><VehicleMonitoringDelivery>${activity('A3411_805', '1111')}${activity('A3411_804', '3333')}${activity('A3411_99999', '4444')}${activity('A0651_737', '2222')}</VehicleMonitoringDelivery></ServiceDelivery></Siri>`;
 
 const originalFetch = global.fetch;
 const fetchMock = jest.fn();
@@ -52,14 +54,27 @@ afterAll(() => {
 it('shows only the buses of the chosen line and remembers it', async () => {
   await render(<App />);
   expect(await screen.findByText(/^Posiciones de las/)).toBeTruthy();
-  expect(screen.queryByText('Autobús 1111')).toBeNull();
+  expect(screen.queryByText(/Autobús 1111/)).toBeNull();
 
   await fireEvent(screen.getByLabelText('Línea'), 'valueChange', 'A3411');
 
-  expect(screen.getByText('Autobús 1111')).toBeTruthy();
-  expect(screen.queryByText('Autobús 2222')).toBeNull();
+  expect(screen.getByText(/Autobús 1111/)).toBeTruthy();
+  expect(screen.queryByText(/Autobús 2222/)).toBeNull();
   expect(mockAnimateToRegion).toHaveBeenCalledTimes(1);
   expect(await AsyncStorage.getItem('line')).toBe('A3411');
+});
+
+it('shows each direction in its own colour, with a legend', async () => {
+  await AsyncStorage.setItem('line', 'A3411');
+  await render(<App />);
+
+  expect(await screen.findByText(/^#007fff → GETXO \(Azkorri\) Autobús 1111 · /)).toBeTruthy();
+  expect(screen.getByText(/^#ff8000 → BILBAO Autobús 3333 · /)).toBeTruthy();
+  expect(screen.getByText(/^#aa00ff Autobús 4444 /)).toBeTruthy();
+
+  expect(screen.getByText('→ GETXO (1)')).toBeTruthy();
+  expect(screen.getByText('→ BILBAO (1)')).toBeTruthy();
+  expect(screen.getByText('Sentido desconocido (1)')).toBeTruthy();
 });
 
 it('restores the line and says when it has no buses', async () => {

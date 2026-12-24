@@ -38,6 +38,7 @@ export default function App() {
     [positions, line],
   );
 
+  const destinations = lines.find(({ code }) => code === line)?.destinations ?? [];
   const text = messages[language];
   const otherLanguage: Language = language === 'es' ? 'eu' : 'es';
 
@@ -80,7 +81,8 @@ export default function App() {
                 <StatusPanel
                   language={language}
                   line={line}
-                  busCount={buses.length}
+                  buses={buses}
+                  destinations={destinations}
                   positions={positions}
                   error={error}
                   now={checkedAt}

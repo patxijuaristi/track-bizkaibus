@@ -4,7 +4,9 @@ import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 
 import type { Bus } from '../feed/parseVehiclePositions';
 import { formatTime } from '../i18n/messages';
+import { tripInfo } from '../lines/direction';
 import { BIZKAIA, regionFor } from '../map/region';
+import { directionColors } from './directionColors';
 
 type Props = {
   line: string | null;
@@ -47,15 +49,22 @@ export function BusMap({ line, buses, busTitle, bottomInset }: Props) {
       pitchEnabled={false}
       toolbarEnabled={false}
     >
-      {buses.map((bus) => (
-        <Marker
-          key={bus.id}
-          coordinate={{ latitude: bus.latitude, longitude: bus.longitude }}
-          title={busTitle(bus.id)}
-          description={`${bus.line} · ${formatTime(bus.recordedAt)}`}
-          pinColor="green"
-        />
-      ))}
+      {buses.map((bus) => {
+        const trip = tripInfo(bus.tripId);
+        const direction = trip?.direction ?? 'unknown';
+        return (
+          <Marker
+            // A bus that turns round gets a new marker with the other colour.
+            key={`${bus.id}-${direction}`}
+            coordinate={{ latitude: bus.latitude, longitude: bus.longitude }}
+            title={trip ? `→ ${trip.destination}` : busTitle(bus.id)}
+            description={[trip && busTitle(bus.id), formatTime(bus.recordedAt)]
+              .filter(Boolean)
+              .join(' · ')}
+            pinColor={directionColors[direction]}
+          />
+        );
+      })}
     </MapView>
   );
 }

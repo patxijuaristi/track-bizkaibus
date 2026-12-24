@@ -1,8 +1,9 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import type { VehiclePositions } from '../feed/parseVehiclePositions';
+import type { Bus, VehiclePositions } from '../feed/parseVehiclePositions';
 import type { LoadError } from '../feed/usePositions';
 import { formatTime, messages, type Language } from '../i18n/messages';
+import { DirectionLegend } from './DirectionLegend';
 
 /** Positions are normally 1 to 3 minutes old. */
 const OLD_AFTER_MINUTES = 5;
@@ -10,20 +11,31 @@ const OLD_AFTER_MINUTES = 5;
 type Props = {
   language: Language;
   line: string | null;
-  busCount: number;
+  /** Buses of the chosen line. */
+  buses: Bus[];
+  destinations: string[];
   positions: VehiclePositions | null;
   error: LoadError | null;
   now: Date;
   onRetry: () => void;
 };
 
-export function StatusPanel({ language, line, busCount, positions, error, now, onRetry }: Props) {
+export function StatusPanel({
+  language,
+  line,
+  buses,
+  destinations,
+  positions,
+  error,
+  now,
+  onRetry,
+}: Props) {
   const text = messages[language];
 
   let main: string | null = null;
   if (positions) {
     if (!line) main = text.chooseLine;
-    else if (busCount === 0) main = text.noBuses(line);
+    else if (buses.length === 0) main = text.noBuses(line);
   } else if (!error) {
     main = text.loading;
   }
@@ -40,6 +52,13 @@ export function StatusPanel({ language, line, busCount, positions, error, now, o
   return (
     <View style={styles.panel}>
       {main && <Text style={styles.main}>{main}</Text>}
+      {buses.length > 0 && (
+        <DirectionLegend
+          buses={buses}
+          destinations={destinations}
+          unknownLabel={text.unknownDirection}
+        />
+      )}
       {latest && (
         <Text style={old ? styles.warning : styles.detail}>
           {(old ? text.oldPositions : text.positions)(formatTime(latest), minutes)}
