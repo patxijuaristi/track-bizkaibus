@@ -1,0 +1,398 @@
+[
+  {
+    "code": "A0651",
+    "name": "BILBAO-BALMASEDA"
+  },
+  {
+    "code": "A0652",
+    "name": "LANESTOSA-BALMASEDA"
+  },
+  {
+    "code": "A0653",
+    "name": "TRUCIOS TURTZIOZ-ARTZENTALES"
+  },
+  {
+    "code": "A0654",
+    "name": "BALMASEDA - Gurutzeta/Cruces - UPV/EHU"
+  },
+  {
+    "code": "A2151",
+    "name": "Areeta/Las Arenas-LARRABETZU"
+  },
+  {
+    "code": "A2153",
+    "name": "BILBAO-TXORIERRI-LARRABETZU"
+  },
+  {
+    "code": "A2161",
+    "name": "Bizkaia Zubia/Puente Bizkaia - UPV/EHU"
+  },
+  {
+    "code": "A2162",
+    "name": "Andramari/Santa María Getxo - UPV/EHU (Algorta)"
+  },
+  {
+    "code": "A2163",
+    "name": "ERANDIO-UPV/EHU"
+  },
+  {
+    "code": "A2164",
+    "name": "Andramari/Santa Maria Getxo - UPV/EHU (Fadura)"
+  },
+  {
+    "code": "A2166",
+    "name": "URIBE KOSTA – UPV/EHU"
+  },
+  {
+    "code": "A2312",
+    "name": "Zabalburu-UPV/EHU (Juan de Garay)"
+  },
+  {
+    "code": "A2314",
+    "name": "Bilbao-Erandiogoikoa-UPV/EHU"
+  },
+  {
+    "code": "A2315",
+    "name": "SANTURTZI-PORTUGALETE-UPV/EHU"
+  },
+  {
+    "code": "A2316",
+    "name": "SESTAO-UPV/EHU"
+  },
+  {
+    "code": "A2318",
+    "name": "Termibus-UPV/EHU (Autopista)"
+  },
+  {
+    "code": "A2321",
+    "name": "Santutxu-UPV/EHU (Autopista)"
+  },
+  {
+    "code": "A2322",
+    "name": "BILBAO - ERANDIO - Astrabudua - UPV/EHU"
+  },
+  {
+    "code": "A2324",
+    "name": "BILBAO-UPV/EHU (Enekuri)"
+  },
+  {
+    "code": "A2326",
+    "name": "BARAKALDO-UPV/EHU"
+  },
+  {
+    "code": "A2336",
+    "name": "MUSKIZ-UPV/EHU"
+  },
+  {
+    "code": "A2610",
+    "name": "GALDAKAO - UPV/EHU"
+  },
+  {
+    "code": "A2611",
+    "name": "UGAO MIRABALLES-BASAURI-ETXEBARRI-UPV/EHU"
+  },
+  {
+    "code": "A3115",
+    "name": "BILBAO-SANTURTZI"
+  },
+  {
+    "code": "A3122",
+    "name": "BILBAO-SESTAO-Errepelega/Repelega"
+  },
+  {
+    "code": "A3129",
+    "name": "Lutxana-Gurutzeta/Cruces-SANTURTZI"
+  },
+  {
+    "code": "A3135",
+    "name": "SESTAO-Cabieces"
+  },
+  {
+    "code": "A3136",
+    "name": "BILBAO-BARAKALDO-SANTURTZI"
+  },
+  {
+    "code": "A3137",
+    "name": "BILBAO-BARAKALDO"
+  },
+  {
+    "code": "A3141",
+    "name": "Gurutzeta/Cruces-Bagatza-VALLE DE TRAPAGA TRAPAGARAN"
+  },
+  {
+    "code": "A3144",
+    "name": "BILBAO - Gurutzeta/Cruces - BARAKALDO (Ugarte)"
+  },
+  {
+    "code": "A3151",
+    "name": "BILBAO-SANTURTZI-PORTUGALETE (Autopista)"
+  },
+  {
+    "code": "A3223",
+    "name": "BILBAO - LARRABETZU (Artxandako Tunelak/Tuneles Artxanda)"
+  },
+  {
+    "code": "A3224",
+    "name": "BILBAO - DERIO - Teknologia Parkea/Parque Tecnológico"
+  },
+  {
+    "code": "A3225",
+    "name": "BILBAO - LAUKIZ - MUNGIA"
+  },
+  {
+    "code": "A3247",
+    "name": "BILBAO - Aireportua/Aeropuerto"
+  },
+  {
+    "code": "A3250",
+    "name": "BILBAO-TEKNOLOGIA PARKEA (Artxandako tunelak)"
+  },
+  {
+    "code": "A3321",
+    "name": "PORTUGALETE-ZIERBENA-LA Arena-MUSKIZ"
+  },
+  {
+    "code": "A3323",
+    "name": "PORTUGALETE-GALDAMES"
+  },
+  {
+    "code": "A3331",
+    "name": "SESTAO-VALLE DE TRAPAGA TRAPAGARAN"
+  },
+  {
+    "code": "A3332",
+    "name": "VALLE DE TRAPAGA TRAPAGARAN - SANTURTZI"
+  },
+  {
+    "code": "A3333",
+    "name": "Gallarta-SANTURTZI"
+  },
+  {
+    "code": "A3334",
+    "name": "SANTURTZI-BALMASEDA"
+  },
+  {
+    "code": "A3335",
+    "name": "MUSKIZ-ZIERBENA-SESTAO"
+  },
+  {
+    "code": "A3336",
+    "name": "BILBAO-MUSKIZ"
+  },
+  {
+    "code": "A3338",
+    "name": "MUSKIZ-BARAKALDO-Areeta/Las Arenas"
+  },
+  {
+    "code": "A3340",
+    "name": "BILBAO -  ABANTO ZIERBENA - MUSKIZ (Autopista)"
+  },
+  {
+    "code": "A3341",
+    "name": "BILBAO-Sodupe-Arrespalditza/Respaldiza"
+  },
+  {
+    "code": "A3342",
+    "name": "BILBAO-Sodupe-ARTZINIEGA"
+  },
+  {
+    "code": "A3343",
+    "name": "BILBAO - Sodupe - GORDEXOLA"
+  },
+  {
+    "code": "A3411",
+    "name": "BILBAO-GETXO-Azkorri"
+  },
+  {
+    "code": "A3414",
+    "name": "BILBAO-GETXO (Artxandako tuneletatik/por túneles Artxanda)"
+  },
+  {
+    "code": "A3422",
+    "name": "AREETA/LAS ARENAS-BERANGO (Artea m.g/CC Artea)"
+  },
+  {
+    "code": "A3451",
+    "name": "AREETA/LAS ARENAS-ARMINTZA"
+  },
+  {
+    "code": "A3471",
+    "name": "GETXO-GURUTZETA/CRUCES (Faduratik/Por Fadura)"
+  },
+  {
+    "code": "A3472",
+    "name": "GETXO-GURUTZETA/CRUCES (Areetatik/desde las Arenas)"
+  },
+  {
+    "code": "A3499",
+    "name": "PLENTZIA-GORLIZ"
+  },
+  {
+    "code": "A3512",
+    "name": "BILBAO - LEKEITIO (Autopista)"
+  },
+  {
+    "code": "A3513",
+    "name": "BILBAO-Galdakao Ospitalea-GERNIKA LUMO-EA-LEKEITIO"
+  },
+  {
+    "code": "A3514",
+    "name": "BILBAO - AMOREBIETA ETXANO - GERNIKA LUMO"
+  },
+  {
+    "code": "A3515",
+    "name": "BILBAO-AMOREBIETA ETXANO-GERNIKA LUMO-BERMEO"
+  },
+  {
+    "code": "A3516",
+    "name": "BILBAO-MUNGIA (Autopista)"
+  },
+  {
+    "code": "A3517",
+    "name": "BILBAO-DERIO-MUNGIA"
+  },
+  {
+    "code": "A3518",
+    "name": "BILBAO-MUNGIA-BAKIO (Autopista)"
+  },
+  {
+    "code": "A3522",
+    "name": "MUNGIA-DERIO-Gurutzeta/Cruces"
+  },
+  {
+    "code": "A3523",
+    "name": "BILBAO-Galdakao Ospitalea-GERNIKA LUMO-AULESTI-LEKEITIO"
+  },
+  {
+    "code": "A3525",
+    "name": "GERNIKA LUMO-AMOREBIETA ETXANO-UPV/EHU"
+  },
+  {
+    "code": "A3526",
+    "name": "MUNGIA-GERNIKA LUMO-IBARRANGELU"
+  },
+  {
+    "code": "A3527",
+    "name": "BILBAO-MUNGIA-BERMEO Autopista"
+  },
+  {
+    "code": "A3528",
+    "name": "BERMEO-MUNGIA-DERIO-UPV/EHU"
+  },
+  {
+    "code": "A3529",
+    "name": "MUNGIA - GAMIZ FIKA"
+  },
+  {
+    "code": "A3530",
+    "name": "MUNGIA - MEÑAKA - ARRIETA"
+  },
+  {
+    "code": "A3531",
+    "name": "LEIOA - URDULIZ OSPITALEA - MUNGIA"
+  },
+  {
+    "code": "A3532",
+    "name": "GERNIKA LUMO - EA"
+  },
+  {
+    "code": "A3533",
+    "name": "MORGA - GERNIKA LUMO - MENDATA"
+  },
+  {
+    "code": "A3534",
+    "name": "ERRIGOITI - GERNIKA LUMO - EREÑO"
+  },
+  {
+    "code": "A3537",
+    "name": "PLENTZIA - GORLIZ - MUNGIA"
+  },
+  {
+    "code": "A3538",
+    "name": "LEKEITIO-Barainka"
+  },
+  {
+    "code": "A3613",
+    "name": "BILBAO-UGAO MIRABALLES-OROZKO"
+  },
+  {
+    "code": "A3622",
+    "name": "BILBAO-BASAURI-ARTUNDUAGA-SAN MIGUEL-ZARATAMO"
+  },
+  {
+    "code": "A3631",
+    "name": "BILBAO - GALDAKAO - LARRABETZU"
+  },
+  {
+    "code": "A3632",
+    "name": "BILBAO-ETXEBARRI-BASAURI-San Miguel (Begoña)"
+  },
+  {
+    "code": "A3641",
+    "name": "NERBIOI GARAIA/ALTO NERVION-ARRIGORRIAGA-GALDAKAO OSPITALEA"
+  },
+  {
+    "code": "A3642",
+    "name": "BASAURI - HOSPITAL GALDAKAO OSPITALEA (Bengoetxe)"
+  },
+  {
+    "code": "A3911",
+    "name": "BILBAO-HOSPITAL GALDAKAO OSPITALEA-LEMOA-DURANGO-ELORRIO"
+  },
+  {
+    "code": "A3912",
+    "name": "BILBAO-HOSPITAL GALDAKAO OSPITALEA-LEMOA-DURANGO-ERMUA-EIBAR"
+  },
+  {
+    "code": "A3913",
+    "name": "ARRAZOLA - DURANGO"
+  },
+  {
+    "code": "A3915",
+    "name": "BILBAO-DURANGO-ONDARROA (Autopista)"
+  },
+  {
+    "code": "A3916",
+    "name": "BILBAO-ERMUA-ONDARROA (Autopista)"
+  },
+  {
+    "code": "A3917",
+    "name": "BILBAO-HOSPITAL GALDAKAO OSPITALEA-LEMOA-ZEANURI"
+  },
+  {
+    "code": "A3923",
+    "name": "BILBAO-DURANGO-ELORRIO (Autopista)"
+  },
+  {
+    "code": "A3924",
+    "name": "ERMUA - DURANGO - UPV/EHU"
+  },
+  {
+    "code": "A3925",
+    "name": "BILBAO-LEMOA-OTXANDIO-UBIDE"
+  },
+  {
+    "code": "A3926",
+    "name": "BILBAO-ERMUA-EIBAR (Autopista)"
+  },
+  {
+    "code": "A3927",
+    "name": "BILBAO-LEMOA-ZEANURI Autopista"
+  },
+  {
+    "code": "A3928",
+    "name": "ARTEA - ZEBERIO - UGAO MIRABALLES"
+  },
+  {
+    "code": "A3930",
+    "name": "BILBAO - GALDAKAO (Autopista)"
+  },
+  {
+    "code": "A3932",
+    "name": "GALDAKAO - Metro BOLUETA"
+  },
+  {
+    "code": "A3933",
+    "name": "BILBAO - DURANGO (Autopista)"
+  }
+]
