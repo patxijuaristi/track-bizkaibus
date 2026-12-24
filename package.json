@@ -31,7 +31,9 @@
     "web": "expo start --web",
     "test": "jest",
     "typecheck": "tsc --noEmit",
-    "update-lines": "node scripts/update-lines.mjs"
+    "update-lines": "node scripts/update-lines.mjs",
+    "create-keystore": "node scripts/create-keystore.mjs",
+    "build-apk": "node scripts/build-apk.mjs"
   },
   "private": true,
   "license": "MIT",

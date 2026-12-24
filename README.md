@@ -41,16 +41,20 @@ Source: Consorcio de Transportes de Bizkaia ([live positions](https://data.ctb.e
 
 Never commit API keys. `.env` files and signing keys are ignored by Git.
 
-The APK needs a Google Maps key, stored in EAS as `GOOGLE_MAPS_API_KEY` in the `preview` environment. Anyone can extract the key from an APK, so it must be restricted in Google Cloud to:
+The signing certificate and the Google Maps key are kept outside the repo, in `~/.config/track-bizkaibus`. Anyone can extract the key from an APK, so it must be restricted in Google Cloud to:
 
-- the package `com.patxijuaristi.bizkaibustracking` with the SHA-1 of its signing certificate, and
+- the package `com.patxijuaristi.bizkaibustracking` with the SHA-1 of the signing certificate, and
 - the "Maps SDK for Android" API.
 
 ## Build the APK
 
-```sh
-npx eas-cli@latest build -p android --profile preview
-```
+You need JDK 17 or later and the Android SDK (`ANDROID_HOME`).
+
+1. `npm run create-keystore` creates the certificate, only once, and prints its SHA-1. Back up the folder: without the certificate, installed apps cannot be updated.
+2. Put the Maps key in `GOOGLE_MAPS_API_KEY=` in `~/.config/track-bizkaibus/secrets.env`.
+3. `npm run build-apk` leaves the APK in `dist/`.
+
+For a new release, increase `version` and `android.versionCode` in `app.json`.
 
 ## Licence
 
