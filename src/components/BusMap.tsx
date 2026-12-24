@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 
@@ -19,13 +19,20 @@ export function BusMap({ line, buses, busTitle, bottomInset }: Props) {
   const [ready, setReady] = useState(false);
   const framedLine = useRef<string | null>(null);
 
+  // Same object between renders, because the map moves its camera on every change.
+  const padding = useMemo(
+    () => ({ top: 0, right: 0, bottom: bottomInset, left: 0 }),
+    [bottomInset],
+  );
+
   // Frame the buses once per chosen line, so refreshes don't undo the user's zoom.
   useEffect(() => {
     if (!ready || framedLine.current === line) return;
     const region = regionFor(buses);
     if (!region) return;
     framedLine.current = line;
-    map.current?.animateToRegion(region);
+    // No animation (0 ms): a change of mapPadding would cancel it halfway.
+    map.current?.animateToRegion(region, 0);
   }, [ready, line, buses]);
 
   return (
@@ -34,7 +41,7 @@ export function BusMap({ line, buses, busTitle, bottomInset }: Props) {
       provider={PROVIDER_GOOGLE}
       style={styles.map}
       initialRegion={BIZKAIA}
-      mapPadding={{ top: 0, right: 0, bottom: bottomInset, left: 0 }}
+      mapPadding={padding}
       onMapReady={() => setReady(true)}
       rotateEnabled={false}
       pitchEnabled={false}
