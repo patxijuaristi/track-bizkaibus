@@ -8,8 +8,8 @@ it('centres one bus without zooming in all the way', () => {
   expect(regionFor([{ latitude: 43.3, longitude: -3 }])).toEqual({
     latitude: 43.3,
     longitude: -3,
-    latitudeDelta: 0.03,
-    longitudeDelta: 0.03,
+    latitudeDelta: 0.06,
+    longitudeDelta: 0.06,
   });
 });
 

@@ -2,12 +2,12 @@
 
 A simple Android app: choose a Bizkaibus line and see where its buses are on a map.
 
-- Shows the buses of one line and remembers your choice.
-- Colours the buses by direction and shows where each one is going.
+- Shows the buses of one line. Search lines by number or destination; the recent ones come first.
+- Colours the buses by direction. Press a destination to see only the buses going there. Press a bus to see its details.
 - Updates by itself while the app is open.
 - Available in Spanish and Basque.
 
-**Status:** in development. It runs in Expo Go; there is no installable APK yet.
+It runs in Expo Go, or as an APK that you build yourself (see below).
 
 This is an unofficial project, not affiliated with Bizkaibus or the Consorcio de Transportes de Bizkaia.
 
@@ -40,6 +40,21 @@ Source: Consorcio de Transportes de Bizkaia ([live positions](https://data.ctb.e
 ## Secrets
 
 Never commit API keys. `.env` files and signing keys are ignored by Git.
+
+The signing certificate and the Google Maps key are kept outside the repo, in `~/.config/track-bizkaibus`. Anyone can extract the key from an APK, so it must be restricted in Google Cloud to:
+
+- the package `com.patxijuaristi.bizkaibustracking` with the SHA-1 of the signing certificate, and
+- the "Maps SDK for Android" API.
+
+## Build the APK
+
+You need JDK 17 or later and the Android SDK (`ANDROID_HOME`).
+
+1. `npm run create-keystore` creates the certificate, only once, and prints its SHA-1. Back up the folder: without the certificate, installed apps cannot be updated.
+2. Put the Maps key in `GOOGLE_MAPS_API_KEY=` in `~/.config/track-bizkaibus/secrets.env`.
+3. `npm run build-apk` leaves the APK in `dist/`.
+
+For a new release, increase `version` and `android.versionCode` in `app.json`.
 
 ## Licence
 
