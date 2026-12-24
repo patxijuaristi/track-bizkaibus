@@ -10,9 +10,11 @@ type Props = {
   line: string | null;
   buses: Bus[];
   busTitle: (id: string) => string;
+  /** Height covered by the panel over the map, to keep Google's logo visible. */
+  bottomInset: number;
 };
 
-export function BusMap({ line, buses, busTitle }: Props) {
+export function BusMap({ line, buses, busTitle, bottomInset }: Props) {
   const map = useRef<MapView>(null);
   const [ready, setReady] = useState(false);
   const framedLine = useRef<string | null>(null);
@@ -32,6 +34,7 @@ export function BusMap({ line, buses, busTitle }: Props) {
       provider={PROVIDER_GOOGLE}
       style={styles.map}
       initialRegion={BIZKAIA}
+      mapPadding={{ top: 0, right: 0, bottom: bottomInset, left: 0 }}
       onMapReady={() => setReady(true)}
       rotateEnabled={false}
       pitchEnabled={false}
@@ -50,4 +53,4 @@ export function BusMap({ line, buses, busTitle }: Props) {
   );
 }
 
-const styles = StyleSheet.create({ map: { flex: 1 } });
+const styles = StyleSheet.create({ map: StyleSheet.absoluteFill });

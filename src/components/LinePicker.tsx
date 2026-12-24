@@ -22,7 +22,8 @@ export function LinePicker({ lines, selected, label, placeholder, onSelect }: Pr
   const items = useMemo(() => {
     const options = shown.map((line) => ({
       value: line.code,
-      label: [line.code, line.name, line.busCount > 0 ? `(${line.busCount})` : '']
+      // The count goes before the name because long names are cut off.
+      label: [line.code, line.busCount > 0 ? `(${line.busCount})` : '', line.name]
         .filter(Boolean)
         .join(' '),
     }));
