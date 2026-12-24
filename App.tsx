@@ -1,12 +1,13 @@
 import { getLocales } from 'expo-localization';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BusMap } from './src/components/BusMap';
 import { Header } from './src/components/Header';
 import { LineSheet } from './src/components/LineSheet';
+import { LoadingScreen } from './src/components/LoadingScreen';
 import { StatusPanel } from './src/components/StatusPanel';
 import { colors } from './src/components/theme';
 import { createFeedClient } from './src/feed/feedClient';
@@ -26,12 +27,25 @@ const loadPositions = createFeedClient();
 const phoneLanguage = () => pickLanguage(getLocales().map((locale) => locale.languageCode));
 
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      <StatusBar style="light" />
+      <Main />
+    </SafeAreaProvider>
+  );
+}
+
+function Main() {
+  const insets = useSafeAreaInsets();
   const [ready, setReady] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [recentLines, setRecentLines] = useState<string[]>([]);
   const [language, setLanguage] = useState<Language>(phoneLanguage);
   const [choosingLine, setChoosingLine] = useState(false);
   const [filter, setFilter] = useState<Direction | null>(null);
-  const [panelHeight, setPanelHeight] = useState(0);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [topHeight, setTopHeight] = useState(0);
+  const [bottomHeight, setBottomHeight] = useState(0);
   const { positions, error, checkedAt, refresh } = usePositions(loadPositions);
   const line = recentLines[0] ?? null;
 
@@ -59,22 +73,40 @@ export default function App() {
   );
 
   const lineInfo = lines.find(({ code }) => code === line);
+  const selectedBus = shownBuses.find(({ id }) => id === selectedId) ?? null;
   const text = messages[language];
+  const finishLoading = useCallback(() => setLoading(false), []);
 
   const selectLine = (code: string) => {
     const updated = addRecentLine(recentLines, code);
     setRecentLines(updated);
     saveRecentLines(updated);
-    if (code !== line) setFilter(null);
+    if (code !== line) {
+      setFilter(null);
+      setSelectedId(null);
+    }
     setChoosingLine(false);
   };
 
   return (
-    <SafeAreaProvider>
-      <StatusBar style="light" />
-      <SafeAreaView style={styles.screen} edges={['top', 'left', 'right']}>
-        {ready && (
-          <>
+    <View style={styles.screen}>
+      {ready && (
+        <>
+          {/* The cards lie over the map: resizing the map can turn it black. */}
+          <BusMap
+            line={line}
+            buses={shownBuses}
+            selectedId={selectedId}
+            onSelectBus={setSelectedId}
+            busTitle={text.bus}
+            showAllLabel={text.showAllBuses}
+            topInset={topHeight}
+            bottomInset={bottomHeight}
+          />
+          <View
+            style={[styles.top, { paddingTop: insets.top + 8 }]}
+            onLayout={(event) => setTopHeight(event.nativeEvent.layout.height)}
+          >
             <Header
               language={language}
               line={line}
@@ -85,63 +117,53 @@ export default function App() {
                 saveLanguage(value);
               }}
             />
-            {/* The panel lies over the map: resizing the map can turn it black. */}
-            <View style={styles.content}>
-              <BusMap
-                line={line}
-                buses={shownBuses}
-                busTitle={text.bus}
-                showAllLabel={text.showAllBuses}
-                bottomInset={panelHeight}
-              />
-              <SafeAreaView
-                edges={['bottom']}
-                style={styles.panel}
-                onLayout={(event) => setPanelHeight(event.nativeEvent.layout.height)}
-              >
-                <StatusPanel
-                  language={language}
-                  line={line}
-                  buses={buses}
-                  destinations={lineInfo?.destinations ?? []}
-                  positions={positions}
-                  error={error}
-                  now={checkedAt}
-                  filter={filter}
-                  onFilter={setFilter}
-                  onRetry={refresh}
-                />
-              </SafeAreaView>
-            </View>
-            {choosingLine && (
-              <LineSheet
-                language={language}
-                lines={lines}
-                loaded={positions !== null}
-                selected={line}
-                recent={recentLines}
-                onSelect={selectLine}
-                onClose={() => setChoosingLine(false)}
-              />
-            )}
-          </>
-        )}
-      </SafeAreaView>
-    </SafeAreaProvider>
+          </View>
+          <View
+            style={[styles.bottom, { paddingBottom: insets.bottom + 8 }]}
+            onLayout={(event) => setBottomHeight(event.nativeEvent.layout.height)}
+          >
+            <StatusPanel
+              language={language}
+              line={line}
+              buses={buses}
+              destinations={lineInfo?.destinations ?? []}
+              selectedBus={selectedBus}
+              positions={positions}
+              error={error}
+              now={checkedAt}
+              filter={filter}
+              onFilter={setFilter}
+              onCloseBus={() => setSelectedId(null)}
+              onRetry={refresh}
+            />
+          </View>
+        </>
+      )}
+      {loading ? (
+        <LoadingScreen
+          message={text.loading}
+          done={ready && (positions !== null || error !== null)}
+          onFinished={finishLoading}
+        />
+      ) : (
+        choosingLine && (
+          <LineSheet
+            language={language}
+            lines={lines}
+            loaded={positions !== null}
+            selected={line}
+            recent={recentLines}
+            onSelect={selectLine}
+            onClose={() => setChoosingLine(false)}
+          />
+        )
+      )}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.brand },
-  content: { flex: 1, backgroundColor: colors.surface },
-  panel: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    borderTopLeftRadius: 18,
-    borderTopRightRadius: 18,
-    backgroundColor: colors.surface,
-    elevation: 8,
-  },
+  screen: { flex: 1, backgroundColor: colors.background },
+  top: { position: 'absolute', top: 0, left: 0, right: 0 },
+  bottom: { position: 'absolute', bottom: 0, left: 0, right: 0, paddingHorizontal: 12 },
 });

@@ -20,6 +20,7 @@ type Messages = {
   formatError: string;
   retry: string;
   bus: (id: string) => string;
+  positionTime: (time: string) => string;
   unknownDirection: string;
   source: string;
 };
@@ -45,6 +46,7 @@ export const messages: Record<Language, Messages> = {
     formatError: 'La app no puede leer los datos recibidos de Bizkaibus.',
     retry: 'Reintentar',
     bus: (id) => `Autobús ${id}`,
+    positionTime: (time) => `Posición de las ${time}`,
     unknownDirection: 'Sentido desconocido',
     source: 'Datos: Consorcio de Transportes de Bizkaia · CC BY 4.0 · modificados',
   },
@@ -68,6 +70,7 @@ export const messages: Record<Language, Messages> = {
     formatError: 'Aplikazioak ezin ditu irakurri Bizkaibusetik jasotako datuak.',
     retry: 'Saiatu berriro',
     bus: (id) => `${id} autobusa`,
+    positionTime: (time) => `Posizioaren ordua: ${time}`,
     unknownDirection: 'Norabide ezezaguna',
     source: 'Datuak: Bizkaiko Garraio Partzuergoa · CC BY 4.0 · eraldatuak',
   },

@@ -8,13 +8,13 @@ export function LineBadge({ code }: { code: string }) {
 
 const styles = StyleSheet.create({
   badge: {
-    backgroundColor: colors.brand,
-    color: colors.onBrand,
-    borderRadius: 6,
+    backgroundColor: colors.accent,
+    color: colors.onAccent,
+    borderRadius: 10,
     overflow: 'hidden',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    fontSize: 15,
-    fontWeight: '700',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    fontSize: 16,
+    fontWeight: '800',
   },
 });

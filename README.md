@@ -3,7 +3,7 @@
 A simple Android app: choose a Bizkaibus line and see where its buses are on a map.
 
 - Shows the buses of one line. Search lines by number or destination; the recent ones come first.
-- Colours the buses by direction. Press a destination to see only the buses going there.
+- Colours the buses by direction. Press a destination to see only the buses going there. Press a bus to see its details.
 - Updates by itself while the app is open.
 - Available in Spanish and Basque.
 

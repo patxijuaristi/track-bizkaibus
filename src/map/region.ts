@@ -10,7 +10,7 @@ export const BIZKAIA: Region = {
 
 const MARGIN = 1.4;
 /** Keeps some streets in view when there is only one bus. */
-const MIN_DELTA = 0.03;
+const MIN_DELTA = 0.06;
 
 /** Region that shows all the points, or null if there are none. */
 export function regionFor(points: Point[]): Region | null {

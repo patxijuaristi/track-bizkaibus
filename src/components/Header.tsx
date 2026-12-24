@@ -1,8 +1,9 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { messages, type Language } from '../i18n/messages';
 import { LineBadge } from './LineBadge';
-import { colors } from './theme';
+import { colors, gradients } from './theme';
 
 type Props = {
   language: Language;
@@ -22,19 +23,21 @@ export function Header({ language, line, lineName, onOpenLines, onChangeLanguage
         accessibilityRole="button"
         accessibilityLabel={line ? `${text.changeLine}: ${line} ${lineName}` : text.chooseLine}
         onPress={onOpenLines}
-        style={({ pressed }) => [styles.line, pressed && styles.pressed]}
+        style={({ pressed }) => [styles.shadow, styles.line, pressed && styles.pressed]}
       >
-        {line && <LineBadge code={line} />}
-        <Text style={styles.name} numberOfLines={2}>
-          {line ? lineName : text.chooseLine}
-        </Text>
-        <Image source={require('../../assets/ui/chevron-down.png')} style={styles.chevron} />
+        <LinearGradient colors={gradients.card} style={styles.lineCard}>
+          {line && <LineBadge code={line} />}
+          <Text style={styles.name} numberOfLines={2}>
+            {line ? lineName : text.chooseLine}
+          </Text>
+          <Image source={require('../../assets/ui/chevron-down.png')} style={styles.chevron} />
+        </LinearGradient>
       </Pressable>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={other === 'eu' ? 'Euskara' : 'Castellano'}
         onPress={() => onChangeLanguage(other)}
-        style={({ pressed }) => [styles.language, pressed && styles.languagePressed]}
+        style={({ pressed }) => [styles.shadow, styles.language, pressed && styles.pressed]}
       >
         <Text style={styles.languageText}>{other.toUpperCase()}</Text>
       </Pressable>
@@ -43,36 +46,30 @@ export function Header({ language, line, lineName, onOpenLines, onChangeLanguage
 }
 
 const styles = StyleSheet.create({
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingLeft: 12,
-    paddingRight: 8,
-    paddingVertical: 10,
-    backgroundColor: colors.brand,
-  },
-  line: {
+  header: { flexDirection: 'row', alignItems: 'stretch', gap: 10, paddingHorizontal: 12 },
+  shadow: { borderRadius: 20, elevation: 8, backgroundColor: colors.surface },
+  pressed: { opacity: 0.8 },
+  line: { flex: 1 },
+  lineCard: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    minHeight: 52,
+    gap: 12,
+    minHeight: 60,
     paddingHorizontal: 12,
-    paddingVertical: 6,
-    borderRadius: 12,
-    backgroundColor: colors.surface,
+    paddingVertical: 8,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
-  pressed: { backgroundColor: colors.brandLight },
-  name: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.text },
-  chevron: { width: 24, height: 24, tintColor: colors.brand },
+  name: { flex: 1, fontSize: 15, fontWeight: '700', color: colors.text },
+  chevron: { width: 24, height: 24, tintColor: colors.accent },
   language: {
-    minWidth: 48,
-    minHeight: 48,
+    width: 56,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
   },
-  languagePressed: { backgroundColor: '#ffffff33' },
-  languageText: { fontSize: 15, fontWeight: '700', color: colors.onBrand },
+  languageText: { fontSize: 15, fontWeight: '800', color: colors.accent },
 });

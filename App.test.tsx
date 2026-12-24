@@ -10,6 +10,17 @@ jest.mock('expo-localization', () => ({ getLocales: () => [{ languageCode: 'es' 
 jest.mock('react-native-safe-area-context', () =>
   require('react-native-safe-area-context/jest/mock').default,
 );
+jest.mock('./src/components/LoadingScreen', () => {
+  const { useEffect } = require('react');
+  return {
+    LoadingScreen: ({ done, onFinished }: any) => {
+      useEffect(() => {
+        if (done) onFinished();
+      }, [done]);
+      return null;
+    },
+  };
+});
 const mockAnimateToRegion = jest.fn();
 jest.mock('react-native-maps', () => {
   const { useEffect, useImperativeHandle } = require('react');
@@ -19,8 +30,8 @@ jest.mock('react-native-maps', () => {
     useEffect(() => onMapReady(), []);
     return <View>{children}</View>;
   };
-  const Marker = ({ title, description, pinColor }: any) => (
-    <Text>{`${pinColor} ${title} ${description}`}</Text>
+  const Marker = ({ accessibilityLabel, zIndex, onPress }: any) => (
+    <Text onPress={onPress}>{`${accessibilityLabel}${zIndex ? ' *' : ''}`}</Text>
   );
   return { __esModule: true, default: MapView, Marker, PROVIDER_GOOGLE: 'google' };
 });
@@ -71,12 +82,12 @@ it('shows only one direction when its destination is pressed', async () => {
   await AsyncStorage.setItem('recentLines', '["A3411"]');
   await render(<App />);
 
-  await fireEvent.press(await screen.findByText('→ BILBAO (1)'));
+  await fireEvent.press(await screen.findByLabelText('→ BILBAO, 1 bus'));
   expect(screen.getByText(/Autobús 3333/)).toBeTruthy();
   expect(screen.queryByText(/Autobús 1111/)).toBeNull();
   expect(screen.queryByText(/Autobús 4444/)).toBeNull();
 
-  await fireEvent.press(screen.getByText('→ BILBAO (1)'));
+  await fireEvent.press(screen.getByLabelText('→ BILBAO, 1 bus'));
   expect(screen.getByText(/Autobús 1111/)).toBeTruthy();
 });
 
@@ -93,17 +104,30 @@ it('ignores damaged preferences', async () => {
   expect(await screen.findByText('Con autobuses ahora')).toBeTruthy();
 });
 
-it('shows each direction in its own colour, with a legend', async () => {
+it('shows where each bus is going and how many go each way', async () => {
   await AsyncStorage.setItem('recentLines', '["A3411"]');
   await render(<App />);
 
-  expect(await screen.findByText(/^#007fff → GETXO \(Azkorri\) Autobús 1111 · /)).toBeTruthy();
-  expect(screen.getByText(/^#ff8000 → BILBAO Autobús 3333 · /)).toBeTruthy();
-  expect(screen.getByText(/^#aa00ff Autobús 4444 /)).toBeTruthy();
+  expect(await screen.findByText('Autobús 1111 → GETXO (Azkorri)')).toBeTruthy();
+  expect(screen.getByText('Autobús 3333 → BILBAO')).toBeTruthy();
+  expect(screen.getByText('Autobús 4444')).toBeTruthy();
 
-  expect(screen.getByText('→ GETXO (1)')).toBeTruthy();
-  expect(screen.getByText('→ BILBAO (1)')).toBeTruthy();
-  expect(screen.getByText('Sentido desconocido (1)')).toBeTruthy();
+  expect(screen.getByLabelText('→ GETXO, 1 bus')).toBeTruthy();
+  expect(screen.getByLabelText('→ BILBAO, 1 bus')).toBeTruthy();
+  expect(screen.getByText('Sentido desconocido: 1 bus')).toBeTruthy();
+});
+
+it('shows the details of the bus that is pressed', async () => {
+  await AsyncStorage.setItem('recentLines', '["A3411"]');
+  await render(<App />);
+  await fireEvent.press(await screen.findByText('Autobús 3333 → BILBAO'));
+
+  expect(screen.getByText('Autobús 3333 → BILBAO *')).toBeTruthy();
+  expect(screen.getByText(/^Posición de las/)).toBeTruthy();
+
+  await fireEvent.press(screen.getByLabelText('Cerrar'));
+  expect(screen.queryByText(/^Posición de las/)).toBeNull();
+  expect(screen.getByLabelText('→ BILBAO, 1 bus')).toBeTruthy();
 });
 
 it('restores the line and says when it has no buses', async () => {

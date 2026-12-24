@@ -1,11 +1,14 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Bus, VehiclePositions } from '../feed/parseVehiclePositions';
 import type { LoadError } from '../feed/usePositions';
 import { formatTime, messages, type Language } from '../i18n/messages';
 import type { Direction } from '../lines/direction';
+import { BusCard } from './BusCard';
 import { DirectionLegend } from './DirectionLegend';
-import { colors } from './theme';
+import { PulsingDot } from './PulsingDot';
+import { colors, gradients } from './theme';
 
 /** Positions are normally 1 to 3 minutes old. */
 const OLD_AFTER_MINUTES = 5;
@@ -16,26 +19,18 @@ type Props = {
   /** Buses of the chosen line. */
   buses: Bus[];
   destinations: string[];
+  selectedBus: Bus | null;
   positions: VehiclePositions | null;
   error: LoadError | null;
   now: Date;
   filter: Direction | null;
   onFilter: (direction: Direction | null) => void;
+  onCloseBus: () => void;
   onRetry: () => void;
 };
 
-export function StatusPanel({
-  language,
-  line,
-  buses,
-  destinations,
-  positions,
-  error,
-  now,
-  filter,
-  onFilter,
-  onRetry,
-}: Props) {
+export function StatusPanel(props: Props) {
+  const { language, line, buses, destinations, selectedBus, positions, error, now } = props;
   const text = messages[language];
 
   let main: string | null = null;
@@ -56,51 +51,75 @@ export function StatusPanel({
   const old = minutes >= OLD_AFTER_MINUTES;
 
   return (
-    <View style={styles.panel}>
+    <LinearGradient colors={gradients.card} style={styles.panel}>
       {main && (
-        <View style={styles.mainRow}>
-          {!positions && <ActivityIndicator color={colors.brand} />}
+        <View style={styles.row}>
+          {!positions && <ActivityIndicator color={colors.accent} />}
           <Text style={styles.main}>{main}</Text>
         </View>
       )}
-      {buses.length > 0 && (
-        <DirectionLegend
-          buses={buses}
-          destinations={destinations}
-          unknownLabel={text.unknownDirection}
-          filter={filter}
-          onFilter={onFilter}
-        />
+      {selectedBus ? (
+        <BusCard language={language} bus={selectedBus} onClose={props.onCloseBus} />
+      ) : (
+        buses.length > 0 && (
+          <DirectionLegend
+            buses={buses}
+            destinations={destinations}
+            unknownLabel={text.unknownDirection}
+            busCount={text.busCount}
+            filter={props.filter}
+            onFilter={props.onFilter}
+          />
+        )
       )}
       {latest && (
-        <Text style={old ? styles.warning : styles.detail}>
-          {(old ? text.oldPositions : text.positions)(formatTime(latest), minutes)}
-        </Text>
+        <View style={styles.row}>
+          <PulsingDot color={old ? colors.warning : colors.accent} active={!old && !error} />
+          <Text style={old ? styles.warning : styles.detail}>
+            {(old ? text.oldPositions : text.positions)(formatTime(latest), minutes)}
+          </Text>
+        </View>
       )}
       {error && (
-        <View style={styles.errorRow}>
+        <View style={styles.row}>
           <Text style={[styles.warning, styles.errorText]} accessibilityLiveRegion="polite">
             {error === 'format' ? text.formatError : text.connectionError}
           </Text>
-          <Pressable accessibilityRole="button" onPress={onRetry} style={styles.retry}>
+          <Pressable
+            accessibilityRole="button"
+            onPress={props.onRetry}
+            style={({ pressed }) => [styles.retry, pressed && styles.pressed]}
+          >
             <Text style={styles.retryText}>{text.retry}</Text>
           </Pressable>
         </View>
       )}
       <Text style={styles.source}>{text.source}</Text>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  panel: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 10, gap: 8 },
-  mainRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  main: { flexShrink: 1, fontSize: 16, fontWeight: '600', color: colors.text },
-  detail: { fontSize: 14, color: colors.textMuted },
-  warning: { fontSize: 14, fontWeight: '600', color: colors.warning },
-  errorRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  panel: {
+    padding: 14,
+    gap: 10,
+    borderRadius: 26,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  main: { flexShrink: 1, fontSize: 16, fontWeight: '700', color: colors.text },
+  detail: { flexShrink: 1, fontSize: 14, color: colors.textMuted },
+  warning: { flexShrink: 1, fontSize: 14, fontWeight: '600', color: colors.warning },
   errorText: { flex: 1 },
-  retry: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 12 },
-  retryText: { fontSize: 15, fontWeight: '700', color: colors.brand },
+  retry: {
+    minHeight: 48,
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+    borderRadius: 16,
+    backgroundColor: colors.accent,
+  },
+  pressed: { opacity: 0.8 },
+  retryText: { fontSize: 15, fontWeight: '800', color: colors.onAccent },
   source: { fontSize: 11, color: colors.textMuted },
 });
