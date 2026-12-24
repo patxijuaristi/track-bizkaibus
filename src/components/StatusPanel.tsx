@@ -1,9 +1,11 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Bus, VehiclePositions } from '../feed/parseVehiclePositions';
 import type { LoadError } from '../feed/usePositions';
 import { formatTime, messages, type Language } from '../i18n/messages';
+import type { Direction } from '../lines/direction';
 import { DirectionLegend } from './DirectionLegend';
+import { colors } from './theme';
 
 /** Positions are normally 1 to 3 minutes old. */
 const OLD_AFTER_MINUTES = 5;
@@ -17,6 +19,8 @@ type Props = {
   positions: VehiclePositions | null;
   error: LoadError | null;
   now: Date;
+  filter: Direction | null;
+  onFilter: (direction: Direction | null) => void;
   onRetry: () => void;
 };
 
@@ -28,6 +32,8 @@ export function StatusPanel({
   positions,
   error,
   now,
+  filter,
+  onFilter,
   onRetry,
 }: Props) {
   const text = messages[language];
@@ -51,12 +57,19 @@ export function StatusPanel({
 
   return (
     <View style={styles.panel}>
-      {main && <Text style={styles.main}>{main}</Text>}
+      {main && (
+        <View style={styles.mainRow}>
+          {!positions && <ActivityIndicator color={colors.brand} />}
+          <Text style={styles.main}>{main}</Text>
+        </View>
+      )}
       {buses.length > 0 && (
         <DirectionLegend
           buses={buses}
           destinations={destinations}
           unknownLabel={text.unknownDirection}
+          filter={filter}
+          onFilter={onFilter}
         />
       )}
       {latest && (
@@ -80,13 +93,14 @@ export function StatusPanel({
 }
 
 const styles = StyleSheet.create({
-  panel: { paddingHorizontal: 16, paddingVertical: 10, gap: 4 },
-  main: { fontSize: 16, fontWeight: '600', color: '#222' },
-  detail: { fontSize: 14, color: '#444' },
-  warning: { fontSize: 14, fontWeight: '600', color: '#a12a00' },
+  panel: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 10, gap: 8 },
+  mainRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  main: { flexShrink: 1, fontSize: 16, fontWeight: '600', color: colors.text },
+  detail: { fontSize: 14, color: colors.textMuted },
+  warning: { fontSize: 14, fontWeight: '600', color: colors.warning },
   errorRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   errorText: { flex: 1 },
   retry: { minHeight: 48, justifyContent: 'center', paddingHorizontal: 12 },
-  retryText: { fontSize: 15, fontWeight: '700', color: '#01573c' },
-  source: { fontSize: 11, color: '#555' },
+  retryText: { fontSize: 15, fontWeight: '700', color: colors.brand },
+  source: { fontSize: 11, color: colors.textMuted },
 });

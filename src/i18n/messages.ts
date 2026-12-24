@@ -1,8 +1,17 @@
 export type Language = 'es' | 'eu';
 
 type Messages = {
-  line: string;
   chooseLine: string;
+  changeLine: string;
+  searchLines: string;
+  recentLines: string;
+  runningLines: string;
+  idleLines: string;
+  allLines: string;
+  noLines: string;
+  busCount: (count: number) => string;
+  close: string;
+  showAllBuses: string;
   loading: string;
   noBuses: (line: string) => string;
   positions: (time: string, minutes: number) => string;
@@ -17,8 +26,17 @@ type Messages = {
 
 export const messages: Record<Language, Messages> = {
   es: {
-    line: 'Línea',
     chooseLine: 'Elige una línea',
+    changeLine: 'Cambiar de línea',
+    searchLines: 'Busca por número o destino',
+    recentLines: 'Recientes',
+    runningLines: 'Con autobuses ahora',
+    idleLines: 'Sin autobuses ahora',
+    allLines: 'Todas las líneas',
+    noLines: 'No se ha encontrado ninguna línea',
+    busCount: (count) => (count === 1 ? '1 bus' : `${count} buses`),
+    close: 'Cerrar',
+    showAllBuses: 'Ver todos los autobuses',
     loading: 'Cargando autobuses…',
     noBuses: (line) => `Ahora no hay autobuses de la línea ${line}`,
     positions: (time, minutes) => `Posiciones de las ${time} (hace ${minutes} min)`,
@@ -31,8 +49,17 @@ export const messages: Record<Language, Messages> = {
     source: 'Datos: Consorcio de Transportes de Bizkaia · CC BY 4.0 · modificados',
   },
   eu: {
-    line: 'Linea',
     chooseLine: 'Aukeratu linea bat',
+    changeLine: 'Aldatu linea',
+    searchLines: 'Bilatu zenbakiaren edo helmugaren arabera',
+    recentLines: 'Azkenak',
+    runningLines: 'Orain autobusak dituztenak',
+    idleLines: 'Orain autobusik gabe',
+    allLines: 'Linea guztiak',
+    noLines: 'Ez da linearik aurkitu',
+    busCount: (count) => (count === 1 ? 'Bus 1' : `${count} bus`),
+    close: 'Itxi',
+    showAllBuses: 'Ikusi autobus guztiak',
     loading: 'Autobusak kargatzen…',
     noBuses: (line) => `Une honetan ez dago ${line} lineako autobusik`,
     positions: (time, minutes) => `Posizioen ordua: ${time} (duela ${minutes} min)`,

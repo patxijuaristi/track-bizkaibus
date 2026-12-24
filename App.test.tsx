@@ -51,21 +51,50 @@ afterAll(() => {
   global.fetch = originalFetch;
 });
 
-it('shows only the buses of the chosen line and remembers it', async () => {
+it('opens the selector the first time, then shows and remembers the line', async () => {
   await render(<App />);
-  expect(await screen.findByText(/^Posiciones de las/)).toBeTruthy();
+  expect(await screen.findByText('Con autobuses ahora')).toBeTruthy();
   expect(screen.queryByText(/Autobús 1111/)).toBeNull();
 
-  await fireEvent(screen.getByLabelText('Línea'), 'valueChange', 'A3411');
+  await fireEvent.changeText(screen.getByLabelText('Busca por número o destino'), '3411');
+  expect(screen.queryByText('A0651')).toBeNull();
+  await fireEvent.press(screen.getByText('A3411'));
 
+  expect(screen.queryByText('Con autobuses ahora')).toBeNull();
   expect(screen.getByText(/Autobús 1111/)).toBeTruthy();
   expect(screen.queryByText(/Autobús 2222/)).toBeNull();
   expect(mockAnimateToRegion).toHaveBeenCalledTimes(1);
-  expect(await AsyncStorage.getItem('line')).toBe('A3411');
+  expect(await AsyncStorage.getItem('recentLines')).toBe('["A3411"]');
+});
+
+it('shows only one direction when its destination is pressed', async () => {
+  await AsyncStorage.setItem('recentLines', '["A3411"]');
+  await render(<App />);
+
+  await fireEvent.press(await screen.findByText('→ BILBAO (1)'));
+  expect(screen.getByText(/Autobús 3333/)).toBeTruthy();
+  expect(screen.queryByText(/Autobús 1111/)).toBeNull();
+  expect(screen.queryByText(/Autobús 4444/)).toBeNull();
+
+  await fireEvent.press(screen.getByText('→ BILBAO (1)'));
+  expect(screen.getByText(/Autobús 1111/)).toBeTruthy();
+});
+
+it('frames the buses again on request', async () => {
+  await AsyncStorage.setItem('recentLines', '["A3411"]');
+  await render(<App />);
+  await fireEvent.press(await screen.findByLabelText('Ver todos los autobuses'));
+  expect(mockAnimateToRegion).toHaveBeenCalledTimes(2);
+});
+
+it('ignores damaged preferences', async () => {
+  await AsyncStorage.setItem('recentLines', 'broken');
+  await render(<App />);
+  expect(await screen.findByText('Con autobuses ahora')).toBeTruthy();
 });
 
 it('shows each direction in its own colour, with a legend', async () => {
-  await AsyncStorage.setItem('line', 'A3411');
+  await AsyncStorage.setItem('recentLines', '["A3411"]');
   await render(<App />);
 
   expect(await screen.findByText(/^#007fff → GETXO \(Azkorri\) Autobús 1111 · /)).toBeTruthy();
@@ -78,20 +107,22 @@ it('shows each direction in its own colour, with a legend', async () => {
 });
 
 it('restores the line and says when it has no buses', async () => {
-  await AsyncStorage.setItem('line', 'A3115');
+  await AsyncStorage.setItem('recentLines', '["A3115"]');
   await render(<App />);
   expect(await screen.findByText('Ahora no hay autobuses de la línea A3115')).toBeTruthy();
 });
 
 it('switches to Basque and remembers it', async () => {
+  await AsyncStorage.setItem('recentLines', '["A3115"]');
   await render(<App />);
   await fireEvent.press(await screen.findByLabelText('Euskara'));
-  expect(await screen.findByText('Aukeratu linea bat')).toBeTruthy();
+  expect(await screen.findByText('Une honetan ez dago A3115 lineako autobusik')).toBeTruthy();
   expect(await AsyncStorage.getItem('language')).toBe('eu');
 });
 
 it('shows a connection error and recovers on retry', async () => {
   fetchMock.mockRejectedValueOnce(new Error('offline'));
+  await AsyncStorage.setItem('recentLines', '["A3115"]');
   await render(<App />);
   await fireEvent.press(await screen.findByText('Reintentar'));
   expect(await screen.findByText(/^Posiciones de las/)).toBeTruthy();
