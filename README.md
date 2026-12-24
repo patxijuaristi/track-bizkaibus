@@ -41,6 +41,17 @@ Source: Consorcio de Transportes de Bizkaia ([live positions](https://data.ctb.e
 
 Never commit API keys. `.env` files and signing keys are ignored by Git.
 
+The APK needs a Google Maps key, stored in EAS as `GOOGLE_MAPS_API_KEY` in the `preview` environment. Anyone can extract the key from an APK, so it must be restricted in Google Cloud to:
+
+- the package `com.patxijuaristi.bizkaibustracking` with the SHA-1 of its signing certificate, and
+- the "Maps SDK for Android" API.
+
+## Build the APK
+
+```sh
+npx eas-cli@latest build -p android --profile preview
+```
+
 ## Licence
 
 The code is under the [MIT licence](LICENSE).
