@@ -108,8 +108,7 @@ function Main() {
             buses={shownBuses}
             selectedId={selectedId}
             onSelectBus={setSelectedId}
-            busTitle={text.bus}
-            showAllLabel={text.showAllBuses}
+            text={text}
             topInset={topHeight}
             bottomInset={bottomHeight}
           />

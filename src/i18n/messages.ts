@@ -1,6 +1,6 @@
 export type Language = 'es' | 'eu';
 
-type Messages = {
+export type Messages = {
   chooseLine: string;
   changeLine: string;
   searchLines: string;
@@ -15,6 +15,9 @@ type Messages = {
   busCount: (count: number) => string;
   close: string;
   showAllBuses: string;
+  myLocation: string;
+  locationDenied: string;
+  locationUnavailable: string;
   loading: string;
   noBuses: (line: string) => string;
   positions: (time: string, minutes: number) => string;
@@ -44,6 +47,9 @@ export const messages: Record<Language, Messages> = {
     busCount: (count) => (count === 1 ? '1 bus' : `${count} buses`),
     close: 'Cerrar',
     showAllBuses: 'Ver todos los autobuses',
+    myLocation: 'Ver mi ubicación',
+    locationDenied: 'Sin permiso de ubicación. Puedes darlo en los ajustes del móvil.',
+    locationUnavailable: 'No se ha encontrado tu ubicación. Comprueba que está activada.',
     loading: 'Cargando autobuses…',
     noBuses: (line) => `Ahora no hay autobuses de la línea ${line}`,
     positions: (time, minutes) => `Posiciones de las ${time} (hace ${minutes} min)`,
@@ -71,6 +77,9 @@ export const messages: Record<Language, Messages> = {
     busCount: (count) => (count === 1 ? 'Bus 1' : `${count} bus`),
     close: 'Itxi',
     showAllBuses: 'Ikusi autobus guztiak',
+    myLocation: 'Ikusi nire kokapena',
+    locationDenied: 'Kokapen-baimenik gabe. Mugikorraren ezarpenetan eman dezakezu.',
+    locationUnavailable: 'Ez da zure kokapena aurkitu. Egiaztatu aktibatuta dagoela.',
     loading: 'Autobusak kargatzen…',
     noBuses: (line) => `Une honetan ez dago ${line} lineako autobusik`,
     positions: (time, minutes) => `Posizioen ordua: ${time} (duela ${minutes} min)`,
