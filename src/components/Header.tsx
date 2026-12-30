@@ -2,6 +2,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { messages, type Language } from '../i18n/messages';
+import { wrappable } from '../lines/lines';
 import { LineBadge } from './LineBadge';
 import { colors, gradients } from './theme';
 
@@ -28,7 +29,7 @@ export function Header({ language, line, lineName, onOpenLines, onChangeLanguage
         <LinearGradient colors={gradients.card} style={styles.lineCard}>
           {line && <LineBadge code={line} />}
           <Text style={styles.name} numberOfLines={2}>
-            {line ? lineName : text.chooseLine}
+            {line ? wrappable(lineName) : text.chooseLine}
           </Text>
           <Image source={require('../../assets/ui/chevron-down.png')} style={styles.chevron} />
         </LinearGradient>

@@ -3,7 +3,8 @@ import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Bus } from '../feed/parseVehiclePositions';
 import { formatTime, messages, type Language } from '../i18n/messages';
 import { tripInfo } from '../lines/direction';
-import { colors, directionStyles } from './theme';
+import { wrappable } from '../lines/lines';
+import { colors, directionStyles, PANEL_CARD_HEIGHT } from './theme';
 
 type Props = { language: Language; bus: Bus; onClose: () => void };
 
@@ -17,8 +18,9 @@ export function BusCard({ language, bus, onClose }: Props) {
     <View style={[styles.card, { borderColor: color }]}>
       <Image source={require('../../assets/bus/three-quarter.png')} style={styles.image} />
       <View style={styles.details}>
+        {trip && <Text style={styles.origin}>{wrappable(trip.origin)}</Text>}
         <Text style={[styles.destination, { color }]}>
-          {trip ? `→ ${trip.destination}` : text.unknownDirection}
+          {trip ? `→ ${wrappable(trip.destination)}` : text.unknownDirection}
         </Text>
         <Text style={styles.detail}>{text.bus(bus.id)}</Text>
         <Text style={styles.detail}>{text.positionTime(formatTime(bus.recordedAt))}</Text>
@@ -41,13 +43,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 12,
     paddingLeft: 12,
-    paddingVertical: 10,
+    minHeight: PANEL_CARD_HEIGHT,
+    paddingVertical: 6,
     borderRadius: 18,
     borderWidth: 1.5,
     backgroundColor: colors.surfaceHigh,
   },
   image: { width: 112, height: 66, resizeMode: 'contain' },
   details: { flex: 1, gap: 2 },
+  origin: { fontSize: 14, fontWeight: '700', color: colors.text },
   destination: { fontSize: 17, fontWeight: '800' },
   detail: { fontSize: 13, color: colors.textMuted },
   close: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },

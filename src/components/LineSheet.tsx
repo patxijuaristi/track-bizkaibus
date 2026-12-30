@@ -4,7 +4,7 @@ import { Image, Modal, Pressable, SectionList, StyleSheet, Text, TextInput, View
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import { messages, type Language } from '../i18n/messages';
-import type { LineStatus } from '../lines/lines';
+import { wrappable, type LineStatus } from '../lines/lines';
 import { groupLines, searchLines } from '../lines/searchLines';
 import { LineBadge } from './LineBadge';
 import { colors, gradients } from './theme';
@@ -15,14 +15,16 @@ type Props = {
   /** False until the first positions arrive, when no bus count is known. */
   loaded: boolean;
   selected: string | null;
+  favorites: string[];
   recent: string[];
+  onToggleFavorite: (line: string) => void;
   onSelect: (line: string) => void;
   onClose: () => void;
 };
 
 /** Full-screen line selector. Mount it only while it is open. */
 export function LineSheet(props: Props) {
-  const { language, loaded, selected, recent, onSelect, onClose } = props;
+  const { language, loaded, selected, favorites, recent, onSelect, onClose } = props;
   const text = messages[language];
   const [query, setQuery] = useState('');
 
@@ -31,15 +33,18 @@ export function LineSheet(props: Props) {
   const [frozen, setFrozen] = useState<LineStatus[] | null>(loaded ? props.lines : null);
   if (!frozen && loaded) setFrozen(props.lines);
   const lines = frozen ?? props.lines;
+  // For the same reason, a line changes group the next time the selector opens.
+  const [firstFavorites] = useState(favorites);
 
   const sections = useMemo(() => {
-    const groups = groupLines(searchLines(lines, query), recent);
+    const groups = groupLines(searchLines(lines, query), firstFavorites, recent);
     return [
+      { title: text.favoriteLines, data: groups.favorite },
       { title: text.recentLines, data: groups.recent },
       { title: text.runningLines, data: groups.running },
       { title: loaded ? text.idleLines : text.allLines, data: groups.idle },
     ].filter((section) => section.data.length > 0);
-  }, [lines, query, recent, loaded, text]);
+  }, [lines, query, firstFavorites, recent, loaded, text]);
 
   return (
     <Modal animationType="slide" onRequestClose={onClose} statusBarTranslucent navigationBarTranslucent>
@@ -82,24 +87,44 @@ export function LineSheet(props: Props) {
               stickySectionHeadersEnabled
               initialNumToRender={15}
               renderSectionHeader={({ section }) => <Text style={styles.section}>{section.title}</Text>}
-              renderItem={({ item }) => (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityState={{ selected: item.code === selected }}
-                  onPress={() => onSelect(item.code)}
-                  style={({ pressed }) => [
-                    styles.row,
-                    item.code === selected && styles.rowSelected,
-                    pressed && styles.rowPressed,
-                  ]}
-                >
-                  <LineBadge code={item.code} />
-                  <Text style={styles.name}>{item.name}</Text>
-                  {item.busCount > 0 && (
-                    <Text style={styles.count}>{text.busCount(item.busCount)}</Text>
-                  )}
-                </Pressable>
-              )}
+              renderItem={({ item }) => {
+                const favorite = favorites.includes(item.code);
+                return (
+                  <View style={[styles.row, item.code === selected && styles.rowSelected]}>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: item.code === selected }}
+                      onPress={() => onSelect(item.code)}
+                      style={({ pressed }) => [styles.line, pressed && styles.pressed]}
+                    >
+                      <LineBadge code={item.code} />
+                      <View style={styles.texts}>
+                        <Text style={styles.name}>{wrappable(item.name)}</Text>
+                        {item.busCount > 0 && (
+                          <Text style={styles.count}>{text.busCount(item.busCount)}</Text>
+                        )}
+                      </View>
+                    </Pressable>
+                    <Pressable
+                      accessibilityRole="button"
+                      accessibilityLabel={
+                        favorite ? text.removeFavorite(item.code) : text.addFavorite(item.code)
+                      }
+                      onPress={() => props.onToggleFavorite(item.code)}
+                      style={({ pressed }) => [styles.favorite, pressed && styles.pressed]}
+                    >
+                      <Image
+                        source={
+                          favorite
+                            ? require('../../assets/ui/star.png')
+                            : require('../../assets/ui/star-outline.png')
+                        }
+                        style={[styles.star, favorite && styles.starOn]}
+                      />
+                    </Pressable>
+                  </View>
+                );
+              }}
               ListEmptyComponent={<Text style={styles.empty}>{text.noLines}</Text>}
             />
           </SafeAreaView>
@@ -147,29 +172,29 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    minHeight: 64,
+    alignItems: 'stretch',
     marginBottom: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
     borderRadius: 18,
     borderWidth: 1,
     borderColor: colors.surface,
     backgroundColor: colors.surface,
   },
-  rowSelected: { borderColor: colors.accent },
-  rowPressed: { backgroundColor: colors.surfaceHigh },
-  name: { flex: 1, fontSize: 15, fontWeight: '600', color: colors.text },
-  count: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-    overflow: 'hidden',
-    fontSize: 13,
-    fontWeight: '700',
-    color: colors.accent,
-    backgroundColor: colors.background,
+  line: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    minHeight: 64,
+    paddingLeft: 12,
+    paddingVertical: 10,
   },
+  favorite: { width: 52, alignItems: 'center', justifyContent: 'center' },
+  star: { width: 24, height: 24, tintColor: colors.textMuted },
+  starOn: { tintColor: colors.accent },
+  rowSelected: { borderColor: colors.accent },
+  pressed: { opacity: 0.6 },
+  texts: { flex: 1, gap: 2 },
+  name: { fontSize: 15, fontWeight: '600', color: colors.text },
+  count: { fontSize: 13, fontWeight: '700', color: colors.accent },
   empty: { padding: 24, fontSize: 15, textAlign: 'center', color: colors.textMuted },
 });

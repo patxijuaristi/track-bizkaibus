@@ -1,6 +1,6 @@
 import type { LineStatus } from './lines';
 
-export type LineGroups = { recent: LineStatus[]; running: LineStatus[]; idle: LineStatus[] };
+export type LineGroups = Record<'favorite' | 'recent' | 'running' | 'idle', LineStatus[]>;
 
 const simplify = (text: string) =>
   text
@@ -18,13 +18,21 @@ export function searchLines(lines: LineStatus[], query: string): LineStatus[] {
   });
 }
 
-/** Recent lines first, then the ones with buses running. No line appears twice. */
-export function groupLines(lines: LineStatus[], recentCodes: string[]): LineGroups {
+/** Favourites first, then recent lines and the ones with buses. No line appears twice. */
+export function groupLines(
+  lines: LineStatus[],
+  favoriteCodes: string[],
+  recentCodes: string[],
+): LineGroups {
   const recent = recentCodes
+    .filter((code) => !favoriteCodes.includes(code))
     .map((code) => lines.find((line) => line.code === code))
     .filter((line) => line !== undefined);
-  const others = lines.filter((line) => !recentCodes.includes(line.code));
+  const others = lines.filter(
+    ({ code }) => !favoriteCodes.includes(code) && !recentCodes.includes(code),
+  );
   return {
+    favorite: lines.filter(({ code }) => favoriteCodes.includes(code)),
     recent,
     running: others.filter((line) => line.busCount > 0),
     idle: others.filter((line) => line.busCount === 0),
