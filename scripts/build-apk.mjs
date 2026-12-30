@@ -1,11 +1,13 @@
-// Builds a signed release APK on this computer. Usage: npm run build-apk
+// Builds the signed app on this computer.
+//   npm run build-apk    an APK, to install directly
+//   npm run build-play   the same APK and the bundle (AAB) for Google Play
 //
 // The signing certificate and the Google Maps key are kept outside the repo, in
 // ~/.config/track-bizkaibus (create the certificate with `npm run create-keystore`):
 //   release.keystore   signing certificate
 //   secrets.env        KEYSTORE_PASSWORD=... and GOOGLE_MAPS_API_KEY=...
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -55,16 +57,40 @@ function sign(input, output, password) {
   const actual = /certificate SHA-1 digest: ([0-9a-f]+)/.exec(
     read(apksigner, ['verify', '--print-certs', output]),
   )?.[1];
-  const expected = /SHA1: ([0-9A-F:]+)/
-    .exec(
-      read('keytool', ['-list', '-v', '-keystore', KEYSTORE, '-alias', KEY_ALIAS, '-storepass:env', 'KEYSTORE_PASSWORD']),
-    )?.[1]
-    .replaceAll(':', '')
-    .toLowerCase();
-  if (!actual || actual !== expected) throw new Error('The APK is not signed with our certificate');
+  if (!actual || actual !== ourFingerprint(password)) throw new Error('The APK is not signed with our certificate');
 }
 
-function build() {
+/** SHA-1 of our certificate, as lowercase hexadecimal. */
+function ourFingerprint(password) {
+  const text = execFileSync(
+    'keytool',
+    ['-list', '-v', '-keystore', KEYSTORE, '-alias', KEY_ALIAS, '-storepass:env', 'KEYSTORE_PASSWORD'],
+    { encoding: 'utf8', env: { ...process.env, KEYSTORE_PASSWORD: password } },
+  );
+  return readSha1(text);
+}
+
+const readSha1 = (text) =>
+  /SHA1: ([0-9A-F:]+)/.exec(text)?.[1].replaceAll(':', '').toLowerCase();
+
+/** Same as `sign`, for a bundle. Google Play only accepts bundles with our signature. */
+function signBundle(input, output, password) {
+  copyFileSync(input, output);
+  // Without the debug signature, or the bundle would have two.
+  run('zip', ['-q', '-d', output, 'META-INF/MANIFEST.MF', 'META-INF/*.SF', 'META-INF/*.RSA']);
+  run(
+    'jarsigner',
+    ['-keystore', KEYSTORE, '-storepass:env', 'KEYSTORE_PASSWORD', '-digestalg', 'SHA-256', output, KEY_ALIAS],
+    { env: { KEYSTORE_PASSWORD: password } },
+  );
+  run('jarsigner', ['-verify', output]);
+  const certificates = execFileSync('keytool', ['-printcert', '-jarfile', output], { encoding: 'utf8' });
+  if (certificates.match(/SHA1: /g)?.length !== 1 || readSha1(certificates) !== ourFingerprint(password)) {
+    throw new Error('The bundle is not signed only with our certificate');
+  }
+}
+
+function build({ forPlay }) {
   if (!existsSync(KEYSTORE) || !existsSync(SECRETS_FILE)) {
     throw new Error('There is no signing certificate. Run: npm run create-keystore');
   }
@@ -92,10 +118,11 @@ function build() {
     [
       'gradlew',
       'assembleRelease',
+      ...(forPlay ? ['bundleRelease'] : []),
       '--no-daemon',
       '--max-workers=3',
-      // 64-bit ARM covers practically every current phone and halves the build.
-      `-PreactNativeArchitectures=${process.env.APK_ARCHITECTURES || 'arm64-v8a'}`,
+      // Most phones are 64-bit, but many older Samsung tablets run 32-bit Android.
+      `-PreactNativeArchitectures=${process.env.APK_ARCHITECTURES || 'arm64-v8a,armeabi-v7a'}`,
     ],
     {
       cwd: android,
@@ -107,15 +134,20 @@ function build() {
   );
 
   const { version } = JSON.parse(readFileSync(path.join(ROOT, 'app.json'), 'utf8')).expo;
-  const output = path.join(ROOT, 'dist', `bizkaibus-mapa-${version}.apk`);
-  mkdirSync(path.dirname(output), { recursive: true });
-  sign(path.join(android, 'app/build/outputs/apk/release/app-release.apk'), output, secrets.KEYSTORE_PASSWORD);
-  console.log(`\nAPK ready: ${output}`);
+  const outputs = path.join(android, 'app/build/outputs');
+  const name = path.join(ROOT, 'dist', `buses-bizkaia-${version}`);
+  mkdirSync(path.dirname(name), { recursive: true });
+  sign(path.join(outputs, 'apk/release/app-release.apk'), `${name}.apk`, secrets.KEYSTORE_PASSWORD);
+  console.log(`\nAPK ready: ${name}.apk`);
+  if (forPlay) {
+    signBundle(path.join(outputs, 'bundle/release/app-release.aab'), `${name}.aab`, secrets.KEYSTORE_PASSWORD);
+    console.log(`Bundle for Google Play ready: ${name}.aab`);
+  }
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    build();
+    build({ forPlay: process.argv.includes('--play') });
   } catch (error) {
     console.error(`\n${error.message}`);
     process.exit(1);
