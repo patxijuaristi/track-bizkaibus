@@ -6,13 +6,15 @@ export type Trip = { direction: Direction; origin: string; destination: string }
 
 const known = variants as Record<string, Trip | undefined>;
 
+/** Trip ids start with `trp_<line>_<variant>_`; this returns `<line>_<variant>`. */
+export const variantOf = (tripId: string) => /^trp_([A-Z]\d+_\d+)_/.exec(tripId)?.[1] ?? null;
+
 /**
- * Trip ids start with `trp_<line>_<variant>_`, and each variant always runs in
- * one direction between the same two places. Returns null for variants newer than the
- * bundled timetable.
+ * Each variant always runs in one direction between the same two places. Returns null
+ * for variants newer than the bundled timetable.
  */
 export function tripInfo(tripId: string): Trip | null {
-  const variant = /^trp_([A-Z]\d+_\d+)_/.exec(tripId)?.[1];
+  const variant = variantOf(tripId);
   return (variant && known[variant]) || null;
 }
 

@@ -7,6 +7,8 @@ export type Bus = {
   latitude: number;
   longitude: number;
   recordedAt: Date;
+  /** Stop where the bus is or that it is heading to, if known. */
+  nextStopId: number | null;
 };
 
 export type VehiclePositions = {
@@ -25,6 +27,7 @@ type RawActivity = {
     LocationRecordedAtTime?: string;
     VehicleJourneyRef?: string;
     VehicleRef?: string;
+    MonitoredCall?: { StopPointRef?: string };
   };
 };
 
@@ -55,7 +58,10 @@ function toBus(activity: RawActivity): Bus | null {
   // A bus without a GPS fix may be reported at 0,0.
   if (latitude === 0 && longitude === 0) return null;
 
-  return { id, line, tripId, latitude, longitude, recordedAt };
+  const stop = parseInt(journey?.MonitoredCall?.StopPointRef ?? '', 10);
+  const nextStopId = Number.isNaN(stop) ? null : stop;
+
+  return { id, line, tripId, latitude, longitude, recordedAt, nextStopId };
 }
 
 export function parseVehiclePositions(xml: string): VehiclePositions {

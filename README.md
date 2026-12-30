@@ -2,8 +2,10 @@
 
 A simple Android app: choose a Bizkaibus line and see where its buses are on a map.
 
-- Shows the buses of one line. Search lines by number or destination; the recent ones come first.
-- Colours the buses by direction. Press a destination to see only the buses going there. Press a bus to see its details.
+- Shows the buses of one line. Search lines by number or destination; your favourites and the recent ones come first.
+- Colours the buses by direction. Press a direction to see only its buses.
+- Press a bus to see its details, and the route and stops it has left. Press a stop to see its name.
+- Shows where you are, if you allow it. Your location is only used to draw the map: the app does not store it or send it anywhere.
 - Updates by itself while the app is open.
 - Available in Spanish and Basque.
 
@@ -26,14 +28,16 @@ Scan the QR code with Expo Go on an Android phone connected to the same network.
 | --- | --- |
 | `npm test` | Runs the tests |
 | `npm run typecheck` | Checks the TypeScript types |
-| `npm run update-lines` | Regenerates the line names, destinations and directions in `src/lines/` from the official timetable |
+| `npm run update-lines` | Regenerates the line names, directions, routes and stops in `src/lines/` from the official timetable |
 
 ## Data
 
 - The feed has been seen to update about once a minute, and positions are already a minute or two old when published.
 - The app checks every 20 seconds, but only downloads the feed when it has changed.
 - The line is taken from the trip id: `trp_A3411_…` is line A3411.
-- The direction comes from the next number, the route variant (`trp_A3411_805_…`), looked up in the timetable. Run `npm run update-lines` when the timetable changes; until then, buses on new variants show as "unknown direction".
+- The direction comes from the next number, the route variant (`trp_A3411_805_…`), looked up in the timetable. Run `npm run update-lines` when the timetable changes; until then, buses on new variants show as "unknown direction", without their route.
+- Some trips skip a few stops on certain days. The map shows the usual stops of the variant.
+- The route left is cut at the bus, using its position and the next stop given by the feed. Nothing is drawn for a bus more than 150 m away from its route.
 
 Source: Consorcio de Transportes de Bizkaia ([live positions](https://data.ctb.eus/en/dataset/bizkaibus-viajes-alertas-retrasos-online), [timetables](https://data.ctb.eus/en/dataset/horarios-lineas-bizkaibus)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data is filtered and reformatted for the app.
 

@@ -1,6 +1,6 @@
 import { FeedFormatError, lineFromTripId, parseVehiclePositions } from './parseVehiclePositions';
 
-type Fields = { trip?: string; lat?: string; lon?: string; time?: string; id?: string };
+type Fields = { trip?: string; lat?: string; lon?: string; time?: string; id?: string; stop?: string };
 
 const activity = ({
   trip = 'trp_A3411_805_OP9LNBNV_55800_O9LBV3411_341101_11',
@@ -8,8 +8,9 @@ const activity = ({
   lon = '-3.0095503',
   time = '2026-12-24T16:12:19+01:00',
   id = '0111',
+  stop = '4152',
 }: Fields = {}) =>
-  `<VehicleActivity><RecordedAtTime>${time}</RecordedAtTime><MonitoredVehicleJourney><VehicleLocation><Longitude>${lon}</Longitude><Latitude>${lat}</Latitude></VehicleLocation><LocationRecordedAtTime>${time}</LocationRecordedAtTime><VehicleJourneyRef>${trip}</VehicleJourneyRef><VehicleRef>${id}</VehicleRef></MonitoredVehicleJourney></VehicleActivity>`;
+  `<VehicleActivity><RecordedAtTime>${time}</RecordedAtTime><MonitoredVehicleJourney><VehicleLocation><Longitude>${lon}</Longitude><Latitude>${lat}</Latitude></VehicleLocation><LocationRecordedAtTime>${time}</LocationRecordedAtTime><VehicleJourneyRef>${trip}</VehicleJourneyRef><VehicleRef>${id}</VehicleRef><MonitoredCall><StopPointRef>${stop}</StopPointRef><VisitNumber>13</VisitNumber><ArrivalStatus>arrived</ArrivalStatus></MonitoredCall></MonitoredVehicleJourney></VehicleActivity>`;
 
 const feed = (...activities: string[]) =>
   `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Siri xmlns="http://www.siri.org.uk/siri"><ServiceDelivery><VehicleMonitoringDelivery>${activities.join('')}</VehicleMonitoringDelivery></ServiceDelivery></Siri>`;
@@ -35,6 +36,7 @@ describe('parseVehiclePositions', () => {
           latitude: 43.35046,
           longitude: -3.0095503,
           recordedAt: new Date('2026-12-24T15:12:19Z'),
+          nextStopId: 4152,
         },
       ],
       skipped: 0,
@@ -51,6 +53,11 @@ describe('parseVehiclePositions', () => {
     const result = parseVehiclePositions(feed(activity(), activity(fields)));
     expect(result.buses).toHaveLength(1);
     expect(result.skipped).toBe(1);
+  });
+
+  it('keeps a bus whose next stop is missing', () => {
+    const { buses } = parseVehiclePositions(feed(activity({ stop: '' })));
+    expect(buses[0].nextStopId).toBeNull();
   });
 
   it('accepts a feed without buses', () => {

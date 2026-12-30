@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { AppState } from 'react-native';
+import * as Location from 'expo-location';
+import { AppState, ToastAndroid } from 'react-native';
 
 import App from './App';
 
@@ -22,27 +23,40 @@ jest.mock('./src/components/LoadingScreen', () => {
     },
   };
 });
+jest.mock('expo-location', () => ({
+  Accuracy: { Balanced: 3 },
+  getForegroundPermissionsAsync: jest.fn(async () => ({ granted: false })),
+  requestForegroundPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  getLastKnownPositionAsync: jest.fn(async () => null),
+  getCurrentPositionAsync: jest.fn(async () => ({ coords: { latitude: 43.1, longitude: -2.8 } })),
+}));
 const mockAnimateToRegion = jest.fn();
 jest.mock('react-native-maps', () => {
   const { useEffect, useImperativeHandle } = require('react');
   const { Text, View } = require('react-native');
-  const MapView = ({ ref, onMapReady, children }: any) => {
+  const MapView = ({ ref, onMapReady, showsUserLocation, children }: any) => {
     useImperativeHandle(ref, () => ({ animateToRegion: mockAnimateToRegion }));
     useEffect(() => onMapReady(), []);
-    return <View>{children}</View>;
+    return (
+      <View>
+        {showsUserLocation && <Text>my location</Text>}
+        {children}
+      </View>
+    );
   };
   const Marker = ({ accessibilityLabel, zIndex, onPress }: any) => (
-    <Text onPress={onPress}>{`${accessibilityLabel}${zIndex ? ' *' : ''}`}</Text>
+    <Text onPress={onPress}>{`${accessibilityLabel}${zIndex > 1 ? ' *' : ''}`}</Text>
   );
-  return { __esModule: true, default: MapView, Marker, PROVIDER_GOOGLE: 'google' };
+  const Polyline = ({ strokeColor }: any) => <Text>{`path ${strokeColor}`}</Text>;
+  return { __esModule: true, default: MapView, Marker, Polyline, PROVIDER_GOOGLE: 'google' };
 });
 
-const activity = (variant: string, id: string) => {
+const activity = (variant: string, id: string, longitude = -3, latitude = 43.3) => {
   const time = new Date().toISOString();
-  return `<VehicleActivity><MonitoredVehicleJourney><VehicleLocation><Longitude>-3</Longitude><Latitude>43.3</Latitude></VehicleLocation><LocationRecordedAtTime>${time}</LocationRecordedAtTime><VehicleJourneyRef>trp_${variant}_X</VehicleJourneyRef><VehicleRef>${id}</VehicleRef></MonitoredVehicleJourney></VehicleActivity>`;
+  return `<VehicleActivity><MonitoredVehicleJourney><VehicleLocation><Longitude>${longitude}</Longitude><Latitude>${latitude}</Latitude></VehicleLocation><LocationRecordedAtTime>${time}</LocationRecordedAtTime><VehicleJourneyRef>trp_${variant}_X</VehicleJourneyRef><VehicleRef>${id}</VehicleRef></MonitoredVehicleJourney></VehicleActivity>`;
 };
 const feed = () =>
-  `<Siri><ServiceDelivery><VehicleMonitoringDelivery>${activity('A3411_805', '1111')}${activity('A3411_804', '3333')}${activity('A3411_99999', '4444')}${activity('A0651_737', '2222')}</VehicleMonitoringDelivery></ServiceDelivery></Siri>`;
+  `<Siri><ServiceDelivery><VehicleMonitoringDelivery>${activity('A3411_805', '1111', -3.00439, 43.31852)}${activity('A3411_804', '3333', -2.97356, 43.29592)}${activity('A3411_99999', '4444')}${activity('A0651_737', '2222')}</VehicleMonitoringDelivery></ServiceDelivery></Siri>`;
 
 const originalFetch = global.fetch;
 const fetchMock = jest.fn();
@@ -179,7 +193,8 @@ it('shows a connection error and recovers on retry', async () => {
 });
 
 it('survives losing the connection while buses are shown', async () => {
-  const listen = jest.spyOn(AppState, 'addEventListener');
+  const listen = jest.mocked(AppState.addEventListener);
+  listen.mockClear();
   await AsyncStorage.setItem('recentLines', '["A3411"]');
   await render(<App />);
   await screen.findByText(/^Posiciones de las/);
@@ -193,7 +208,66 @@ it('survives losing the connection while buses are shown', async () => {
       listener('active');
     }
   });
-  listen.mockRestore();
   expect(await screen.findByText('Reintentar')).toBeTruthy();
   expect(screen.getByText(/Autobús 1111/)).toBeTruthy();
+});
+
+it('draws the route in the colour of its direction only while a bus is selected', async () => {
+  await AsyncStorage.setItem('recentLines', '["A3411"]');
+  await render(<App />);
+  const bus = await screen.findByText('Autobús 3333, GETXO → BILBAO');
+  expect(screen.queryByText(/^path/)).toBeNull();
+  expect(screen.queryByText('ANDRA MARI')).toBeNull();
+
+  await fireEvent.press(bus);
+  expect(screen.getByText('path #ffa733')).toBeTruthy();
+  // Only what is left: it has passed Andra Mari and is going to San Pedro.
+  expect(screen.getByText('SAN PEDRO PLAZA')).toBeTruthy();
+  expect(screen.queryByText('ANDRA MARI')).toBeNull();
+
+  await fireEvent.press(screen.getByText(/^Autobús 1111/));
+  expect(screen.getByText('path #38d6f5')).toBeTruthy();
+  expect(screen.queryByText('path #ffa733')).toBeNull();
+
+  // Newer than the timetable: no route to draw.
+  await fireEvent.press(screen.getByText('Autobús 4444'));
+  expect(screen.queryByText(/^path/)).toBeNull();
+});
+
+it('asks for the location only when its button is pressed', async () => {
+  await AsyncStorage.setItem('recentLines', '["A3411"]');
+  await render(<App />);
+  const button = await screen.findByLabelText('Ver mi ubicación');
+  expect(Location.requestForegroundPermissionsAsync).not.toHaveBeenCalled();
+  expect(screen.queryByText('my location')).toBeNull();
+
+  await fireEvent.press(button);
+  expect(await screen.findByText('my location')).toBeTruthy();
+  expect(mockAnimateToRegion).toHaveBeenLastCalledWith(
+    expect.objectContaining({ latitude: 43.1, longitude: -2.8 }),
+    400,
+  );
+
+  // With a bus selected, both are framed. The bus is at 43.296, -2.974.
+  await fireEvent.press(screen.getByText(/^Autobús 3333/));
+  await fireEvent.press(screen.getByLabelText('Ver mi ubicación'));
+  const [region] = mockAnimateToRegion.mock.lastCall;
+  expect(region.latitude).toBeCloseTo(43.198);
+  expect(region.longitude).toBeCloseTo(-2.887);
+});
+
+it.each([
+  [{ granted: false }, null, /^Sin permiso de ubicación/],
+  [{ granted: true }, new Error('location is off'), /^No se ha encontrado tu ubicación/],
+])('explains why there is no location: %j %s', async (permission, failure, message) => {
+  const toast = jest.spyOn(ToastAndroid, 'show').mockImplementation(() => {});
+  jest.mocked(Location.requestForegroundPermissionsAsync).mockResolvedValueOnce(permission as never);
+  if (failure) jest.mocked(Location.getCurrentPositionAsync).mockRejectedValueOnce(failure);
+  await AsyncStorage.setItem('recentLines', '["A3411"]');
+  await render(<App />);
+  await fireEvent.press(await screen.findByLabelText('Ver mi ubicación'));
+  await screen.findByLabelText('Ver mi ubicación');
+  expect(toast).toHaveBeenCalledWith(expect.stringMatching(message), ToastAndroid.LONG);
+  expect(screen.queryByText('my location')).toBeNull();
+  toast.mockRestore();
 });

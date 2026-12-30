@@ -1,4 +1,4 @@
-type Point = { latitude: number; longitude: number };
+export type Point = { latitude: number; longitude: number };
 export type Region = Point & { latitudeDelta: number; longitudeDelta: number };
 
 export const BIZKAIA: Region = {
