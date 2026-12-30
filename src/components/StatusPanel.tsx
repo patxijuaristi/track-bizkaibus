@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { ActivityIndicator, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { Bus, VehiclePositions } from '../feed/parseVehiclePositions';
 import type { LoadError } from '../feed/usePositions';
@@ -12,8 +12,6 @@ import { colors, gradients } from './theme';
 
 /** Positions are normally 1 to 3 minutes old. */
 const OLD_AFTER_MINUTES = 5;
-
-const PRIVACY_URL = 'https://juaristech.com/politica-de-privacidad';
 
 type Props = {
   language: Language;
@@ -98,16 +96,6 @@ export function StatusPanel(props: Props) {
           </Pressable>
         </View>
       )}
-      <View style={styles.footer}>
-        <Text style={styles.source}>{text.source}</Text>
-        <Text
-          accessibilityRole="link"
-          onPress={() => Linking.openURL(PRIVACY_URL).catch(() => {})}
-          style={styles.privacy}
-        >
-          {text.privacy}
-        </Text>
-      </View>
     </LinearGradient>
   );
 }
@@ -134,12 +122,4 @@ const styles = StyleSheet.create({
   },
   pressed: { opacity: 0.8 },
   retryText: { fontSize: 15, fontWeight: '800', color: colors.onAccent },
-  footer: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  source: { flex: 1, fontSize: 11, color: colors.textMuted },
-  privacy: {
-    paddingVertical: 10,
-    fontSize: 11,
-    color: colors.text,
-    textDecorationLine: 'underline',
-  },
 });

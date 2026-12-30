@@ -1,6 +1,17 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { useMemo, useState } from 'react';
-import { Image, Modal, Pressable, SectionList, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  Alert,
+  Image,
+  Linking,
+  Modal,
+  Pressable,
+  SectionList,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 
 import { messages, type Language } from '../i18n/messages';
@@ -8,6 +19,8 @@ import { wrappable, type LineStatus } from '../lines/lines';
 import { groupLines, searchLines } from '../lines/searchLines';
 import { LineBadge } from './LineBadge';
 import { colors, gradients } from './theme';
+
+const PRIVACY_URL = 'https://juaristech.com/politica-de-privacidad';
 
 type Props = {
   language: Language;
@@ -36,6 +49,18 @@ export function LineSheet(props: Props) {
   // For the same reason, a line changes group the next time the selector opens.
   const [firstFavorites] = useState(favorites);
 
+  // The data licence requires the source, and Google Play a link to the privacy policy.
+  const showAbout = () =>
+    Alert.alert(
+      text.about,
+      text.source,
+      [
+        { text: text.privacy, onPress: () => Linking.openURL(PRIVACY_URL).catch(() => {}) },
+        { text: text.close },
+      ],
+      { cancelable: true },
+    );
+
   const sections = useMemo(() => {
     const groups = groupLines(searchLines(lines, query), firstFavorites, recent);
     return [
@@ -57,6 +82,14 @@ export function LineSheet(props: Props) {
                 <Text style={styles.title} accessibilityRole="header">
                   {text.chooseLine}
                 </Text>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={text.about}
+                  onPress={showAbout}
+                  style={styles.about}
+                >
+                  <Image source={require('../../assets/ui/info.png')} style={styles.aboutIcon} />
+                </Pressable>
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={text.close}
@@ -140,6 +173,8 @@ const styles = StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   titleBus: { width: 76, height: 45, resizeMode: 'contain' },
   title: { flex: 1, fontSize: 24, fontWeight: '800', color: colors.text },
+  about: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
+  aboutIcon: { width: 24, height: 24, tintColor: colors.textMuted },
   close: {
     width: 48,
     height: 48,

@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as Location from 'expo-location';
-import { AppState, Linking, ToastAndroid } from 'react-native';
+import { Alert, AppState, Linking, ToastAndroid } from 'react-native';
 
 import App from './App';
 
@@ -272,11 +272,15 @@ it.each([
   toast.mockRestore();
 });
 
-it('links to the privacy policy', async () => {
+it('names the data source and links to the privacy policy', async () => {
+  const alert = jest.spyOn(Alert, 'alert').mockImplementation(() => {});
   const open = jest.spyOn(Linking, 'openURL').mockImplementation(async () => {});
-  await AsyncStorage.setItem('recentLines', '["A3411"]');
   await render(<App />);
-  await fireEvent.press(await screen.findByText('Política de privacidad'));
+  await fireEvent.press(await screen.findByLabelText('Sobre la app'));
+  const [, message, buttons] = alert.mock.lastCall!;
+  expect(message).toMatch(/App no oficial.*Consorcio de Transportes de Bizkaia.*CC BY 4\.0/s);
+  buttons!.find(({ text }) => text === 'Política de privacidad')!.onPress!();
   expect(open).toHaveBeenCalledWith('https://juaristech.com/politica-de-privacidad');
+  alert.mockRestore();
   open.mockRestore();
 });
