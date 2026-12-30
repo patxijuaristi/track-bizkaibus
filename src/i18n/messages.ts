@@ -4,6 +4,9 @@ type Messages = {
   chooseLine: string;
   changeLine: string;
   searchLines: string;
+  favoriteLines: string;
+  addFavorite: (line: string) => string;
+  removeFavorite: (line: string) => string;
   recentLines: string;
   runningLines: string;
   idleLines: string;
@@ -30,6 +33,9 @@ export const messages: Record<Language, Messages> = {
     chooseLine: 'Elige una línea',
     changeLine: 'Cambiar de línea',
     searchLines: 'Busca por número o destino',
+    favoriteLines: 'Favoritas',
+    addFavorite: (line) => `Añadir ${line} a favoritas`,
+    removeFavorite: (line) => `Quitar ${line} de favoritas`,
     recentLines: 'Recientes',
     runningLines: 'Con autobuses ahora',
     idleLines: 'Sin autobuses ahora',
@@ -54,6 +60,9 @@ export const messages: Record<Language, Messages> = {
     chooseLine: 'Aukeratu linea bat',
     changeLine: 'Aldatu linea',
     searchLines: 'Bilatu zenbakiaren edo helmugaren arabera',
+    favoriteLines: 'Gogokoak',
+    addFavorite: (line) => `Gehitu ${line} gogokoetara`,
+    removeFavorite: (line) => `Kendu ${line} gogokoetatik`,
     recentLines: 'Azkenak',
     runningLines: 'Orain autobusak dituztenak',
     idleLines: 'Orain autobusik gabe',

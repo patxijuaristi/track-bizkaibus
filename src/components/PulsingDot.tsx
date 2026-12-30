@@ -6,7 +6,8 @@ import { useReducedMotion } from './useReducedMotion';
 /** A dot with a ring that grows and fades, to show that the data is alive. */
 export function PulsingDot({ color, active }: { color: string; active: boolean }) {
   const progress = useRef(new Animated.Value(0)).current;
-  const animate = active && !useReducedMotion();
+  const reducedMotion = useReducedMotion();
+  const animate = active && !reducedMotion;
 
   useEffect(() => {
     if (!animate) return;

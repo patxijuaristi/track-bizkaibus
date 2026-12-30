@@ -3,7 +3,7 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 
 import type { Bus } from '../feed/parseVehiclePositions';
-import { tripInfo } from '../lines/direction';
+import { routeName, tripInfo } from '../lines/direction';
 import { mapStyle } from '../map/mapStyle';
 import { BIZKAIA, regionFor } from '../map/region';
 import { colors, directionStyles } from './theme';
@@ -88,9 +88,9 @@ export function BusMap(props: Props) {
               image={selected ? style.selectedMarker : style.marker}
               anchor={TIP}
               zIndex={selected ? 1 : 0}
-              accessibilityLabel={[busTitle(bus.id), trip && `→ ${trip.destination}`]
+              accessibilityLabel={[busTitle(bus.id), trip && routeName(trip.origin, trip.destination)]
                 .filter(Boolean)
-                .join(' ')}
+                .join(', ')}
               onPress={() => onSelectBus(bus.id)}
             />
           );

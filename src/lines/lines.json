@@ -2,6 +2,10 @@
   {
     "code": "A0651",
     "name": "BILBAO-BALMASEDA",
+    "origins": [
+      "BILBAO",
+      "BALMASEDA"
+    ],
     "destinations": [
       "BALMASEDA",
       "BILBAO"
@@ -10,6 +14,10 @@
   {
     "code": "A0652",
     "name": "LANESTOSA-BALMASEDA",
+    "origins": [
+      "LANESTOSA",
+      "BALMASEDA"
+    ],
     "destinations": [
       "BALMASEDA",
       "LANESTOSA"
@@ -18,6 +26,10 @@
   {
     "code": "A0653",
     "name": "TRUCIOS TURTZIOZ-ARTZENTALES",
+    "origins": [
+      "TURTZIOZ",
+      "ARTZENTALES"
+    ],
     "destinations": [
       "ARTZENTALES",
       "TURTZIOZ"
@@ -26,6 +38,10 @@
   {
     "code": "A0654",
     "name": "BALMASEDA - Gurutzeta/Cruces - UPV/EHU",
+    "origins": [
+      "BALMASEDA",
+      "GURUTZETA/CRUCES"
+    ],
     "destinations": [
       "GURUTZETA/CRUCES",
       "BALMASEDA"
@@ -34,6 +50,10 @@
   {
     "code": "A2151",
     "name": "Areeta/Las Arenas-LARRABETZU",
+    "origins": [
+      "AREETA/LAS ARENAS",
+      "LARRABETZU"
+    ],
     "destinations": [
       "LARRABETZU",
       "AREETA/LAS ARENAS"
@@ -42,6 +62,10 @@
   {
     "code": "A2153",
     "name": "BILBAO-TXORIERRI-LARRABETZU",
+    "origins": [
+      "AIREPORTUA",
+      "DERIO"
+    ],
     "destinations": [
       "DERIO",
       "AIREPORTUA"
@@ -50,6 +74,10 @@
   {
     "code": "A2161",
     "name": "Bizkaia Zubia/Puente Bizkaia - UPV/EHU",
+    "origins": [
+      "AREETA/LAS ARENAS",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "AREETA/LAS ARENAS"
@@ -58,6 +86,10 @@
   {
     "code": "A2162",
     "name": "Andramari/Santa María Getxo - UPV/EHU (Algorta)",
+    "origins": [
+      "ALGORTA",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "ALGORTA"
@@ -66,6 +98,10 @@
   {
     "code": "A2163",
     "name": "ERANDIO-UPV/EHU",
+    "origins": [
+      "ERANDIO",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "ERANDIO"
@@ -74,6 +110,10 @@
   {
     "code": "A2164",
     "name": "Andramari/Santa Maria Getxo - UPV/EHU (Fadura)",
+    "origins": [
+      "ALGORTA",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "ALGORTA"
@@ -82,6 +122,10 @@
   {
     "code": "A2166",
     "name": "URIBE KOSTA – UPV/EHU",
+    "origins": [
+      "GORLIZ",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "GORLIZ"
@@ -90,6 +134,10 @@
   {
     "code": "A2312",
     "name": "Zabalburu-UPV/EHU (Juan de Garay)",
+    "origins": [
+      "BILBAO",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "BILBAO"
@@ -98,6 +146,10 @@
   {
     "code": "A2314",
     "name": "Bilbao-Erandiogoikoa-UPV/EHU",
+    "origins": [
+      "BILBAO",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "BILBAO"
@@ -106,6 +158,10 @@
   {
     "code": "A2315",
     "name": "SANTURTZI-PORTUGALETE-UPV/EHU",
+    "origins": [
+      "SANTURTZI",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "SANTURTZI"
@@ -114,6 +170,10 @@
   {
     "code": "A2316",
     "name": "SESTAO-UPV/EHU",
+    "origins": [
+      "SESTAO",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "SESTAO"
@@ -122,6 +182,10 @@
   {
     "code": "A2318",
     "name": "Termibus-UPV/EHU (Autopista)",
+    "origins": [
+      "BILBAO",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "BILBAO"
@@ -130,6 +194,10 @@
   {
     "code": "A2321",
     "name": "Santutxu-UPV/EHU (Autopista)",
+    "origins": [
+      "BILBAO",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "BILBAO"
@@ -138,6 +206,10 @@
   {
     "code": "A2322",
     "name": "BILBAO - ERANDIO - Astrabudua - UPV/EHU",
+    "origins": [
+      "BILBAO",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "BILBAO"
@@ -146,6 +218,10 @@
   {
     "code": "A2324",
     "name": "BILBAO-UPV/EHU (Enekuri)",
+    "origins": [
+      "BILBAO",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "BILBAO"
@@ -154,6 +230,10 @@
   {
     "code": "A2326",
     "name": "BARAKALDO-UPV/EHU",
+    "origins": [
+      "BARAKALDO",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "BARAKALDO"
@@ -162,6 +242,10 @@
   {
     "code": "A2336",
     "name": "MUSKIZ-UPV/EHU",
+    "origins": [
+      "MUSKIZ",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "MUSKIZ"
@@ -170,6 +254,10 @@
   {
     "code": "A2610",
     "name": "GALDAKAO - UPV/EHU",
+    "origins": [
+      "GALDAKAO",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "GALDAKAO"
@@ -178,6 +266,10 @@
   {
     "code": "A2611",
     "name": "UGAO MIRABALLES-BASAURI-ETXEBARRI-UPV/EHU",
+    "origins": [
+      "UGAO-MIRABALLES",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "UGAO-MIRABALLES"
@@ -186,6 +278,10 @@
   {
     "code": "A3115",
     "name": "BILBAO-SANTURTZI",
+    "origins": [
+      "BILBAO",
+      "SANTURTZI"
+    ],
     "destinations": [
       "SANTURTZI",
       "BILBAO"
@@ -194,6 +290,10 @@
   {
     "code": "A3122",
     "name": "BILBAO-SESTAO-Errepelega/Repelega",
+    "origins": [
+      "BILBAO",
+      "ERREPELEGA"
+    ],
     "destinations": [
       "ERREPELEGA",
       "BILBAO"
@@ -202,6 +302,10 @@
   {
     "code": "A3129",
     "name": "Lutxana-Gurutzeta/Cruces-SANTURTZI",
+    "origins": [
+      "LUTXANA",
+      "SANTURTZI"
+    ],
     "destinations": [
       "SANTURTZI",
       "LUTXANA"
@@ -210,6 +314,10 @@
   {
     "code": "A3135",
     "name": "SESTAO-Cabieces",
+    "origins": [
+      "SESTAO",
+      "CABIECES"
+    ],
     "destinations": [
       "CABIECES",
       "SESTAO"
@@ -218,6 +326,10 @@
   {
     "code": "A3136",
     "name": "BILBAO-BARAKALDO-SANTURTZI",
+    "origins": [
+      "BILBAO",
+      "SANTURTZI"
+    ],
     "destinations": [
       "SANTURTZI",
       "BILBAO"
@@ -226,6 +338,10 @@
   {
     "code": "A3137",
     "name": "BILBAO-BARAKALDO",
+    "origins": [
+      "BILBAO",
+      "BARAKALDO"
+    ],
     "destinations": [
       "BARAKALDO",
       "BILBAO"
@@ -234,6 +350,10 @@
   {
     "code": "A3141",
     "name": "Gurutzeta/Cruces-Bagatza-VALLE DE TRAPAGA TRAPAGARAN",
+    "origins": [
+      "CRUCES/GURUTZETA",
+      "VALLE DE TRAPAGA"
+    ],
     "destinations": [
       "VALLE DE TRAPAGA",
       "CRUCES/GURUTZETA"
@@ -242,6 +362,10 @@
   {
     "code": "A3144",
     "name": "BILBAO - Gurutzeta/Cruces - BARAKALDO (Ugarte)",
+    "origins": [
+      "BILBAO",
+      "BARAKALDO"
+    ],
     "destinations": [
       "BARAKALDO",
       "BILBAO"
@@ -250,6 +374,10 @@
   {
     "code": "A3151",
     "name": "BILBAO-SANTURTZI-PORTUGALETE (Autopista)",
+    "origins": [
+      "BILBAO",
+      "PORTUGALETE"
+    ],
     "destinations": [
       "PORTUGALETE",
       "BILBAO"
@@ -258,6 +386,10 @@
   {
     "code": "A3223",
     "name": "BILBAO - LARRABETZU (Artxandako Tunelak/Tuneles Artxanda)",
+    "origins": [
+      "BILBAO",
+      "LARRABETZU"
+    ],
     "destinations": [
       "LARRABETZU",
       "BILBAO"
@@ -266,6 +398,10 @@
   {
     "code": "A3224",
     "name": "BILBAO - DERIO - Teknologia Parkea/Parque Tecnológico",
+    "origins": [
+      "BILBAO",
+      "TEKNO. PARKEA"
+    ],
     "destinations": [
       "TEKNO. PARKEA",
       "BILBAO"
@@ -274,6 +410,10 @@
   {
     "code": "A3225",
     "name": "BILBAO - LAUKIZ - MUNGIA",
+    "origins": [
+      "BILBAO",
+      "MUNGIA"
+    ],
     "destinations": [
       "MUNGIA",
       "BILBAO"
@@ -282,6 +422,10 @@
   {
     "code": "A3247",
     "name": "BILBAO - Aireportua/Aeropuerto",
+    "origins": [
+      "BILBAO",
+      "AIREPORTUA"
+    ],
     "destinations": [
       "AIREPORTUA",
       "BILBAO"
@@ -290,6 +434,10 @@
   {
     "code": "A3250",
     "name": "BILBAO-TEKNOLOGIA PARKEA (Artxandako tunelak)",
+    "origins": [
+      "BILBAO",
+      "TEKNO. PARKEA"
+    ],
     "destinations": [
       "TEKNO. PARKEA",
       "BILBAO"
@@ -298,6 +446,10 @@
   {
     "code": "A3321",
     "name": "PORTUGALETE-ZIERBENA-LA Arena-MUSKIZ",
+    "origins": [
+      "PORTUGALETE",
+      "MUSKIZ"
+    ],
     "destinations": [
       "MUSKIZ",
       "PORTUGALETE"
@@ -306,6 +458,10 @@
   {
     "code": "A3323",
     "name": "PORTUGALETE-GALDAMES",
+    "origins": [
+      "PORTUGALETE",
+      "GALDAMES"
+    ],
     "destinations": [
       "GALDAMES",
       "PORTUGALETE"
@@ -314,6 +470,10 @@
   {
     "code": "A3331",
     "name": "SESTAO-VALLE DE TRAPAGA TRAPAGARAN",
+    "origins": [
+      "ERREPELEGA",
+      "TRAPAGA Elguero"
+    ],
     "destinations": [
       "TRAPAGA Elguero",
       "ERREPELEGA"
@@ -322,6 +482,10 @@
   {
     "code": "A3332",
     "name": "VALLE DE TRAPAGA TRAPAGARAN - SANTURTZI",
+    "origins": [
+      "TRAPAGARAN",
+      "SANTURTZI"
+    ],
     "destinations": [
       "SANTURTZI",
       "TRAPAGARAN"
@@ -330,6 +494,10 @@
   {
     "code": "A3333",
     "name": "Gallarta-SANTURTZI",
+    "origins": [
+      "GALLARTA",
+      "SANTURTZI"
+    ],
     "destinations": [
       "SANTURTZI",
       "GALLARTA"
@@ -338,6 +506,10 @@
   {
     "code": "A3334",
     "name": "SANTURTZI-BALMASEDA",
+    "origins": [
+      "SANTURTZI",
+      "BALMASEDA"
+    ],
     "destinations": [
       "BALMASEDA",
       "SANTURTZI"
@@ -346,6 +518,10 @@
   {
     "code": "A3335",
     "name": "MUSKIZ-ZIERBENA-SESTAO",
+    "origins": [
+      "MUSKIZ",
+      "SESTAO"
+    ],
     "destinations": [
       "SESTAO",
       "MUSKIZ"
@@ -354,6 +530,10 @@
   {
     "code": "A3336",
     "name": "BILBAO-MUSKIZ",
+    "origins": [
+      "BILBAO",
+      "MUSKIZ"
+    ],
     "destinations": [
       "MUSKIZ",
       "BILBAO"
@@ -362,6 +542,10 @@
   {
     "code": "A3338",
     "name": "MUSKIZ-BARAKALDO-Areeta/Las Arenas",
+    "origins": [
+      "MUSKIZ La Arena",
+      "GETXO"
+    ],
     "destinations": [
       "GETXO",
       "MUSKIZ La Arena"
@@ -370,6 +554,10 @@
   {
     "code": "A3340",
     "name": "BILBAO -  ABANTO ZIERBENA - MUSKIZ (Autopista)",
+    "origins": [
+      "BILBAO",
+      "MUSKIZ"
+    ],
     "destinations": [
       "MUSKIZ",
       "BILBAO"
@@ -378,6 +566,10 @@
   {
     "code": "A3341",
     "name": "BILBAO-Sodupe-Arrespalditza/Respaldiza",
+    "origins": [
+      "BILBAO",
+      "OKONDO"
+    ],
     "destinations": [
       "OKONDO",
       "BILBAO"
@@ -386,6 +578,10 @@
   {
     "code": "A3342",
     "name": "BILBAO-Sodupe-ARTZINIEGA",
+    "origins": [
+      "BILBAO",
+      "ARTZINIEGA"
+    ],
     "destinations": [
       "ARTZINIEGA",
       "BILBAO"
@@ -394,6 +590,10 @@
   {
     "code": "A3343",
     "name": "BILBAO - Sodupe - GORDEXOLA",
+    "origins": [
+      "BILBAO",
+      "GORDEXOLA"
+    ],
     "destinations": [
       "GORDEXOLA",
       "BILBAO"
@@ -402,6 +602,10 @@
   {
     "code": "A3411",
     "name": "BILBAO-GETXO-Azkorri",
+    "origins": [
+      "BILBAO",
+      "GETXO"
+    ],
     "destinations": [
       "GETXO",
       "BILBAO"
@@ -410,6 +614,10 @@
   {
     "code": "A3414",
     "name": "BILBAO-GETXO (Artxandako tuneletatik/por túneles Artxanda)",
+    "origins": [
+      "BILBAO",
+      "GETXO"
+    ],
     "destinations": [
       "GETXO",
       "BILBAO"
@@ -418,6 +626,10 @@
   {
     "code": "A3422",
     "name": "AREETA/LAS ARENAS-BERANGO (Artea m.g/CC Artea)",
+    "origins": [
+      "AREETA (Artea)",
+      "BERANGO (Artea)"
+    ],
     "destinations": [
       "BERANGO (Artea)",
       "AREETA (Artea)"
@@ -426,6 +638,10 @@
   {
     "code": "A3451",
     "name": "AREETA/LAS ARENAS-ARMINTZA",
+    "origins": [
+      "AREETA/LAS ARENAS",
+      "LEMOIZ Armintza"
+    ],
     "destinations": [
       "LEMOIZ Armintza",
       "AREETA/LAS ARENAS"
@@ -434,6 +650,10 @@
   {
     "code": "A3471",
     "name": "GETXO-GURUTZETA/CRUCES (Faduratik/Por Fadura)",
+    "origins": [
+      "GETXO",
+      "CRUCES/GURUTZETA"
+    ],
     "destinations": [
       "CRUCES/GURUTZETA",
       "GETXO"
@@ -442,6 +662,10 @@
   {
     "code": "A3472",
     "name": "GETXO-GURUTZETA/CRUCES (Areetatik/desde las Arenas)",
+    "origins": [
+      "AREETA/LAS ARENAS",
+      "CRUCES/GURUTZETA"
+    ],
     "destinations": [
       "CRUCES/GURUTZETA",
       "AREETA/LAS ARENAS"
@@ -450,6 +674,10 @@
   {
     "code": "A3499",
     "name": "PLENTZIA-GORLIZ",
+    "origins": [
+      "PLENTZIA (Metro)",
+      "GORLIZ"
+    ],
     "destinations": [
       "GORLIZ",
       "PLENTZIA (Metro)"
@@ -458,6 +686,10 @@
   {
     "code": "A3512",
     "name": "BILBAO - LEKEITIO (Autopista)",
+    "origins": [
+      "BILBAO",
+      "LEKEITIO"
+    ],
     "destinations": [
       "LEKEITIO",
       "BILBAO (Aut.)"
@@ -466,6 +698,10 @@
   {
     "code": "A3513",
     "name": "BILBAO-Galdakao Ospitalea-GERNIKA LUMO-EA-LEKEITIO",
+    "origins": [
+      "BILBAO",
+      "LEKEITIO"
+    ],
     "destinations": [
       "LEKEITIO",
       "BILBAO"
@@ -474,6 +710,10 @@
   {
     "code": "A3514",
     "name": "BILBAO - AMOREBIETA ETXANO - GERNIKA LUMO",
+    "origins": [
+      "BILBAO",
+      "GERNIKA"
+    ],
     "destinations": [
       "GERNIKA",
       "BILBAO"
@@ -482,6 +722,10 @@
   {
     "code": "A3515",
     "name": "BILBAO-AMOREBIETA ETXANO-GERNIKA LUMO-BERMEO",
+    "origins": [
+      "BILBAO",
+      "BERMEO"
+    ],
     "destinations": [
       "BERMEO",
       "BILBAO"
@@ -490,6 +734,10 @@
   {
     "code": "A3516",
     "name": "BILBAO-MUNGIA (Autopista)",
+    "origins": [
+      "BILBAO",
+      "MUNGIA"
+    ],
     "destinations": [
       "MUNGIA (Aut.)",
       "BILBAO (Aut.)"
@@ -498,6 +746,10 @@
   {
     "code": "A3517",
     "name": "BILBAO-DERIO-MUNGIA",
+    "origins": [
+      "BILBAO",
+      "MUNGIA"
+    ],
     "destinations": [
       "MUNGIA",
       "BILBAO"
@@ -506,6 +758,10 @@
   {
     "code": "A3518",
     "name": "BILBAO-MUNGIA-BAKIO (Autopista)",
+    "origins": [
+      "BILBAO",
+      "BAKIO"
+    ],
     "destinations": [
       "BAKIO (Aut.)",
       "BILBAO (Aut.)"
@@ -514,6 +770,10 @@
   {
     "code": "A3522",
     "name": "MUNGIA-DERIO-Gurutzeta/Cruces",
+    "origins": [
+      "MUNGIA",
+      "CRUCES/GURUTZETA"
+    ],
     "destinations": [
       "CRUCES/GURUTZETA",
       "MUNGIA"
@@ -522,6 +782,10 @@
   {
     "code": "A3523",
     "name": "BILBAO-Galdakao Ospitalea-GERNIKA LUMO-AULESTI-LEKEITIO",
+    "origins": [
+      "BILBAO",
+      "LEKEITIO"
+    ],
     "destinations": [
       "LEKEITIO",
       "BILBAO"
@@ -530,6 +794,10 @@
   {
     "code": "A3525",
     "name": "GERNIKA LUMO-AMOREBIETA ETXANO-UPV/EHU",
+    "origins": [
+      "GERNIKA",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "GERNIKA"
@@ -538,6 +806,10 @@
   {
     "code": "A3526",
     "name": "MUNGIA-GERNIKA LUMO-IBARRANGELU",
+    "origins": [
+      "MUNGIA",
+      "IBARRANGELU"
+    ],
     "destinations": [
       "IBARRANGELU",
       "MUNGIA"
@@ -546,14 +818,22 @@
   {
     "code": "A3527",
     "name": "BILBAO-MUNGIA-BERMEO Autopista",
+    "origins": [
+      "BILBAO",
+      "BERMEO"
+    ],
     "destinations": [
       "BERMEO",
-      "BILBAO  (Aut.)"
+      "BILBAO (Aut.)"
     ]
   },
   {
     "code": "A3528",
     "name": "BERMEO-MUNGIA-DERIO-UPV/EHU",
+    "origins": [
+      "BERMEO",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "BERMEO"
@@ -562,6 +842,10 @@
   {
     "code": "A3529",
     "name": "MUNGIA - GAMIZ FIKA",
+    "origins": [
+      "MUNGIA",
+      "GAMIZ-FIKA"
+    ],
     "destinations": [
       "GAMIZ-FIKA",
       "MUNGIA"
@@ -570,6 +854,10 @@
   {
     "code": "A3530",
     "name": "MUNGIA - MEÑAKA - ARRIETA",
+    "origins": [
+      "MUNGIA",
+      "MEÑAKA-ARRIETA"
+    ],
     "destinations": [
       "MEÑAKA-ARRIETA",
       "MUNGIA"
@@ -578,6 +866,10 @@
   {
     "code": "A3531",
     "name": "LEIOA - URDULIZ OSPITALEA - MUNGIA",
+    "origins": [
+      "LEIOA",
+      "MUNGIA"
+    ],
     "destinations": [
       "MUNGIA",
       "LEIOA"
@@ -586,6 +878,10 @@
   {
     "code": "A3532",
     "name": "GERNIKA LUMO - EA",
+    "origins": [
+      "GERNIKA LUMO",
+      "ELANTXOBE-EA"
+    ],
     "destinations": [
       "ELANTXOBE-EA",
       "GERNIKA LUMO"
@@ -594,6 +890,10 @@
   {
     "code": "A3533",
     "name": "MORGA - GERNIKA LUMO - MENDATA",
+    "origins": [
+      "MORGA",
+      "MENDATA"
+    ],
     "destinations": [
       "MENDATA",
       "MORGA"
@@ -602,6 +902,10 @@
   {
     "code": "A3534",
     "name": "ERRIGOITI - GERNIKA LUMO - EREÑO",
+    "origins": [
+      "ERRIGOITI",
+      "EREÑO"
+    ],
     "destinations": [
       "EREÑO",
       "ERRIGOITI"
@@ -610,6 +914,10 @@
   {
     "code": "A3537",
     "name": "PLENTZIA - GORLIZ - MUNGIA",
+    "origins": [
+      "PLENTZIA",
+      "MUNGIA"
+    ],
     "destinations": [
       "MUNGIA",
       "PLENTZIA"
@@ -618,6 +926,10 @@
   {
     "code": "A3538",
     "name": "LEKEITIO-Barainka",
+    "origins": [
+      "LEKEITIO",
+      "USANSOLO OSPITALEA"
+    ],
     "destinations": [
       "USANSOLO OSPITALEA",
       "LEKEITIO"
@@ -626,6 +938,10 @@
   {
     "code": "A3613",
     "name": "BILBAO-UGAO MIRABALLES-OROZKO",
+    "origins": [
+      "BILBAO",
+      "UGAO-MIRABALLES"
+    ],
     "destinations": [
       "UGAO-MIRABALLES",
       "BILBAO"
@@ -634,6 +950,10 @@
   {
     "code": "A3622",
     "name": "BILBAO-BASAURI-ARTUNDUAGA-SAN MIGUEL-ZARATAMO",
+    "origins": [
+      "BILBAO",
+      "ZARATAMO"
+    ],
     "destinations": [
       "ZARATAMO",
       "BILBAO"
@@ -642,6 +962,10 @@
   {
     "code": "A3631",
     "name": "BILBAO - GALDAKAO - LARRABETZU",
+    "origins": [
+      "BILBAO",
+      "GALDAKAO Urreta"
+    ],
     "destinations": [
       "GALDAKAO Urreta",
       "BILBAO"
@@ -650,6 +974,10 @@
   {
     "code": "A3632",
     "name": "BILBAO-ETXEBARRI-BASAURI-San Miguel (Begoña)",
+    "origins": [
+      "BILBAO",
+      "BASAURI S.Miguel"
+    ],
     "destinations": [
       "BASAURI S.Miguel",
       "BILBAO"
@@ -658,6 +986,10 @@
   {
     "code": "A3641",
     "name": "NERBIOI GARAIA/ALTO NERVION-ARRIGORRIAGA-GALDAKAO OSPITALEA",
+    "origins": [
+      "ARRIGORRIAGA",
+      "GALDAKAO Ospitalea"
+    ],
     "destinations": [
       "GALDAKAO Ospitalea",
       "ARRIGORRIAGA"
@@ -666,6 +998,10 @@
   {
     "code": "A3642",
     "name": "BASAURI - HOSPITAL GALDAKAO OSPITALEA (Bengoetxe)",
+    "origins": [
+      "BASAURI",
+      "GALDAKAO Ospital"
+    ],
     "destinations": [
       "GALDAKAO Ospital",
       "BASAURI"
@@ -674,6 +1010,10 @@
   {
     "code": "A3911",
     "name": "BILBAO-HOSPITAL GALDAKAO OSPITALEA-LEMOA-DURANGO-ELORRIO",
+    "origins": [
+      "BILBAO",
+      "ELORRIO"
+    ],
     "destinations": [
       "ELORRIO",
       "BILBAO"
@@ -682,6 +1022,10 @@
   {
     "code": "A3912",
     "name": "BILBAO-HOSPITAL GALDAKAO OSPITALEA-LEMOA-DURANGO-ERMUA-EIBAR",
+    "origins": [
+      "BILBAO",
+      "EIBAR"
+    ],
     "destinations": [
       "EIBAR",
       "BILBAO"
@@ -690,6 +1034,10 @@
   {
     "code": "A3913",
     "name": "ARRAZOLA - DURANGO",
+    "origins": [
+      "ARRAZOLA",
+      "DURANGO"
+    ],
     "destinations": [
       "DURANGO",
       "ARRAZOLA"
@@ -698,6 +1046,10 @@
   {
     "code": "A3915",
     "name": "BILBAO-DURANGO-ONDARROA (Autopista)",
+    "origins": [
+      "BILBAO",
+      "ONDARROA"
+    ],
     "destinations": [
       "ONDARROA",
       "BILBAO (Aut.)"
@@ -706,6 +1058,10 @@
   {
     "code": "A3916",
     "name": "BILBAO-ERMUA-ONDARROA (Autopista)",
+    "origins": [
+      "BILBAO",
+      "ONDARROA"
+    ],
     "destinations": [
       "ONDARROA",
       "BILBAO (Aut.)"
@@ -714,6 +1070,10 @@
   {
     "code": "A3917",
     "name": "BILBAO-HOSPITAL GALDAKAO OSPITALEA-LEMOA-ZEANURI",
+    "origins": [
+      "BILBAO",
+      "ZEANURI"
+    ],
     "destinations": [
       "ZEANURI",
       "BILBAO"
@@ -722,6 +1082,10 @@
   {
     "code": "A3923",
     "name": "BILBAO-DURANGO-ELORRIO (Autopista)",
+    "origins": [
+      "BILBAO",
+      "ELORRIO"
+    ],
     "destinations": [
       "ELORRIO",
       "BILBAO (Aut.)"
@@ -730,6 +1094,10 @@
   {
     "code": "A3924",
     "name": "ERMUA - DURANGO - UPV/EHU",
+    "origins": [
+      "ERMUA",
+      "EHU/UPV"
+    ],
     "destinations": [
       "EHU/UPV",
       "ERMUA"
@@ -738,6 +1106,10 @@
   {
     "code": "A3925",
     "name": "BILBAO-LEMOA-OTXANDIO-UBIDE",
+    "origins": [
+      "BILBAO",
+      "OTXANDIO-UBIDE"
+    ],
     "destinations": [
       "OTXANDIO-UBIDE",
       "BILBAO"
@@ -746,6 +1118,10 @@
   {
     "code": "A3926",
     "name": "BILBAO-ERMUA-EIBAR (Autopista)",
+    "origins": [
+      "BILBAO",
+      "EIBAR"
+    ],
     "destinations": [
       "EIBAR (Aut.)",
       "BILBAO (Aut.)"
@@ -754,6 +1130,10 @@
   {
     "code": "A3927",
     "name": "BILBAO-LEMOA-ZEANURI Autopista",
+    "origins": [
+      "BILBAO",
+      "ZEANURI"
+    ],
     "destinations": [
       "ZEANURI (Aut.)",
       "BILBAO (Aut.)"
@@ -762,6 +1142,10 @@
   {
     "code": "A3928",
     "name": "ARTEA - ZEBERIO - UGAO MIRABALLES",
+    "origins": [
+      "ZEBERIO",
+      "UGAO-MIRABALLES"
+    ],
     "destinations": [
       "UGAO-MIRABALLES",
       "ZEBERIO"
@@ -770,6 +1154,10 @@
   {
     "code": "A3930",
     "name": "BILBAO - GALDAKAO (Autopista)",
+    "origins": [
+      "BILBAO",
+      "GALDAKAO"
+    ],
     "destinations": [
       "GALDAKAO (Aut.)",
       "BILBAO (Aut.)"
@@ -778,6 +1166,10 @@
   {
     "code": "A3932",
     "name": "GALDAKAO - Metro BOLUETA",
+    "origins": [
+      "GALDAKAO",
+      "Metro BOLUETA"
+    ],
     "destinations": [
       "Metro BOLUETA",
       "GALDAKAO"
@@ -786,6 +1178,10 @@
   {
     "code": "A3933",
     "name": "BILBAO - DURANGO (Autopista)",
+    "origins": [
+      "BILBAO",
+      "DURANGO"
+    ],
     "destinations": [
       "DURANGO",
       "BILBAO (Aut.)"

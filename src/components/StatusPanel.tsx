@@ -18,6 +18,7 @@ type Props = {
   line: string | null;
   /** Buses of the chosen line. */
   buses: Bus[];
+  origins: string[];
   destinations: string[];
   selectedBus: Bus | null;
   positions: VehiclePositions | null;
@@ -30,7 +31,7 @@ type Props = {
 };
 
 export function StatusPanel(props: Props) {
-  const { language, line, buses, destinations, selectedBus, positions, error, now } = props;
+  const { language, line, buses, origins, destinations, selectedBus, positions, error, now } = props;
   const text = messages[language];
 
   let main: string | null = null;
@@ -64,6 +65,7 @@ export function StatusPanel(props: Props) {
         buses.length > 0 && (
           <DirectionLegend
             buses={buses}
+            origins={origins}
             destinations={destinations}
             unknownLabel={text.unknownDirection}
             busCount={text.busCount}

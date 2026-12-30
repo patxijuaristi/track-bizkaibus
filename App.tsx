@@ -18,8 +18,10 @@ import { linesWithBusCount } from './src/lines/lines';
 import {
   addRecentLine,
   loadPreferences,
+  saveFavoriteLines,
   saveLanguage,
   saveRecentLines,
+  toggleFavorite,
 } from './src/preferences/preferences';
 
 const loadPositions = createFeedClient();
@@ -40,6 +42,7 @@ function Main() {
   const [ready, setReady] = useState(false);
   const [loading, setLoading] = useState(true);
   const [recentLines, setRecentLines] = useState<string[]>([]);
+  const [favoriteLines, setFavoriteLines] = useState<string[]>([]);
   const [language, setLanguage] = useState<Language>(phoneLanguage);
   const [choosingLine, setChoosingLine] = useState(false);
   const [filter, setFilter] = useState<Direction | null>(null);
@@ -52,6 +55,7 @@ function Main() {
   useEffect(() => {
     loadPreferences().then((saved) => {
       setRecentLines(saved.recentLines);
+      setFavoriteLines(saved.favoriteLines);
       if (saved.language) setLanguage(saved.language);
       // The first time there is nothing to show until a line is chosen.
       setChoosingLine(saved.recentLines.length === 0);
@@ -86,6 +90,12 @@ function Main() {
       setSelectedId(null);
     }
     setChoosingLine(false);
+  };
+
+  const changeFavorite = (code: string) => {
+    const updated = toggleFavorite(favoriteLines, code);
+    setFavoriteLines(updated);
+    saveFavoriteLines(updated);
   };
 
   return (
@@ -126,6 +136,7 @@ function Main() {
               language={language}
               line={line}
               buses={buses}
+              origins={lineInfo?.origins ?? []}
               destinations={lineInfo?.destinations ?? []}
               selectedBus={selectedBus}
               positions={positions}
@@ -152,7 +163,9 @@ function Main() {
             lines={lines}
             loaded={positions !== null}
             selected={line}
+            favorites={favoriteLines}
             recent={recentLines}
+            onToggleFavorite={changeFavorite}
             onSelect={selectLine}
             onClose={() => setChoosingLine(false)}
           />

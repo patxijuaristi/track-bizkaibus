@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { AppState } from 'react-native';
 
 import App from './App';
 
@@ -82,12 +83,12 @@ it('shows only one direction when its destination is pressed', async () => {
   await AsyncStorage.setItem('recentLines', '["A3411"]');
   await render(<App />);
 
-  await fireEvent.press(await screen.findByLabelText('→ BILBAO, 1 bus'));
+  await fireEvent.press(await screen.findByLabelText('GETXO → BILBAO, 1 bus'));
   expect(screen.getByText(/Autobús 3333/)).toBeTruthy();
   expect(screen.queryByText(/Autobús 1111/)).toBeNull();
   expect(screen.queryByText(/Autobús 4444/)).toBeNull();
 
-  await fireEvent.press(screen.getByLabelText('→ BILBAO, 1 bus'));
+  await fireEvent.press(screen.getByLabelText('GETXO → BILBAO, 1 bus'));
   expect(screen.getByText(/Autobús 1111/)).toBeTruthy();
 });
 
@@ -108,26 +109,50 @@ it('shows where each bus is going and how many go each way', async () => {
   await AsyncStorage.setItem('recentLines', '["A3411"]');
   await render(<App />);
 
-  expect(await screen.findByText('Autobús 1111 → GETXO (Azkorri)')).toBeTruthy();
-  expect(screen.getByText('Autobús 3333 → BILBAO')).toBeTruthy();
+  expect(await screen.findByText('Autobús 1111, BILBAO → GETXO (Azkorri)')).toBeTruthy();
+  expect(screen.getByText('Autobús 3333, GETXO → BILBAO')).toBeTruthy();
   expect(screen.getByText('Autobús 4444')).toBeTruthy();
 
-  expect(screen.getByLabelText('→ GETXO, 1 bus')).toBeTruthy();
-  expect(screen.getByLabelText('→ BILBAO, 1 bus')).toBeTruthy();
+  expect(screen.getByLabelText('BILBAO → GETXO, 1 bus')).toBeTruthy();
+  expect(screen.getByLabelText('GETXO → BILBAO, 1 bus')).toBeTruthy();
   expect(screen.getByText('Sentido desconocido: 1 bus')).toBeTruthy();
 });
 
 it('shows the details of the bus that is pressed', async () => {
   await AsyncStorage.setItem('recentLines', '["A3411"]');
   await render(<App />);
-  await fireEvent.press(await screen.findByText('Autobús 3333 → BILBAO'));
+  await fireEvent.press(await screen.findByText('Autobús 3333, GETXO → BILBAO'));
 
-  expect(screen.getByText('Autobús 3333 → BILBAO *')).toBeTruthy();
+  expect(screen.getByText('Autobús 3333, GETXO → BILBAO *')).toBeTruthy();
   expect(screen.getByText(/^Posición de las/)).toBeTruthy();
 
   await fireEvent.press(screen.getByLabelText('Cerrar'));
   expect(screen.queryByText(/^Posición de las/)).toBeNull();
-  expect(screen.getByLabelText('→ BILBAO, 1 bus')).toBeTruthy();
+  expect(screen.getByLabelText('GETXO → BILBAO, 1 bus')).toBeTruthy();
+});
+
+it('marks favourite lines, remembers them and lists them first', async () => {
+  await AsyncStorage.setItem('recentLines', '["A3411"]');
+  const app = await render(<App />);
+  await fireEvent.press(await screen.findByLabelText(/^Cambiar de línea/));
+  expect(screen.queryByText('Favoritas')).toBeNull();
+  await fireEvent.press(screen.getByLabelText('Añadir A0651 a favoritas'));
+  expect(screen.getByLabelText('Quitar A0651 de favoritas')).toBeTruthy();
+  expect(await AsyncStorage.getItem('favoriteLines')).toBe('["A0651"]');
+  await app.unmount();
+
+  await render(<App />);
+  await fireEvent.press(await screen.findByLabelText(/^Cambiar de línea/));
+  expect(screen.getByText('Favoritas')).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText('Quitar A0651 de favoritas'));
+  expect(await AsyncStorage.getItem('favoriteLines')).toBe('[]');
+});
+
+it('keeps the favourites when the recent lines are damaged', async () => {
+  await AsyncStorage.setItem('recentLines', 'broken');
+  await AsyncStorage.setItem('favoriteLines', '["A0651"]');
+  await render(<App />);
+  expect(await screen.findByLabelText('Quitar A0651 de favoritas')).toBeTruthy();
 });
 
 it('restores the line and says when it has no buses', async () => {
@@ -151,4 +176,24 @@ it('shows a connection error and recovers on retry', async () => {
   await fireEvent.press(await screen.findByText('Reintentar'));
   expect(await screen.findByText(/^Posiciones de las/)).toBeTruthy();
   expect(screen.queryByText('Reintentar')).toBeNull();
+});
+
+it('survives losing the connection while buses are shown', async () => {
+  const listen = jest.spyOn(AppState, 'addEventListener');
+  await AsyncStorage.setItem('recentLines', '["A3411"]');
+  await render(<App />);
+  await screen.findByText(/^Posiciones de las/);
+
+  fetchMock.mockRejectedValue(new Error('offline'));
+  // Coming back to the app loads the positions again.
+  await act(async () => {
+    for (const [event, listener] of listen.mock.calls) {
+      if (event !== 'change') continue;
+      listener('background');
+      listener('active');
+    }
+  });
+  listen.mockRestore();
+  expect(await screen.findByText('Reintentar')).toBeTruthy();
+  expect(screen.getByText(/Autobús 1111/)).toBeTruthy();
 });

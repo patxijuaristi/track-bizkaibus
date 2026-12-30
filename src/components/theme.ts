@@ -13,6 +13,9 @@ export const colors = {
   warning: '#ffb38a',
 };
 
+/** Same for both cards of the lower panel, so that changing between them keeps its height. */
+export const PANEL_CARD_HEIGHT = 102;
+
 export const gradients = {
   card: ['#1d3580', '#111f4d'],
   screen: ['#1e47b4', '#122661', '#0a1636'],
