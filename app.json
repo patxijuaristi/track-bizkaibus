@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Bizkaibus Mapa",
+    "name": "Buses Bizkaia en vivo",
     "slug": "track-bizkaibus",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
@@ -11,7 +11,7 @@
     },
     "android": {
       "package": "com.patxijuaristi.bizkaibustracking",
-      "versionCode": 1,
+      "versionCode": 2,
       "softwareKeyboardLayoutMode": "pan",
       "adaptiveIcon": {
         "backgroundColor": "#1a3fa0",

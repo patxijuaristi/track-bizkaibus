@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import * as Location from 'expo-location';
-import { AppState, ToastAndroid } from 'react-native';
+import { AppState, Linking, ToastAndroid } from 'react-native';
 
 import App from './App';
 
@@ -270,4 +270,13 @@ it.each([
   expect(toast).toHaveBeenCalledWith(expect.stringMatching(message), ToastAndroid.LONG);
   expect(screen.queryByText('my location')).toBeNull();
   toast.mockRestore();
+});
+
+it('links to the privacy policy', async () => {
+  const open = jest.spyOn(Linking, 'openURL').mockImplementation(async () => {});
+  await AsyncStorage.setItem('recentLines', '["A3411"]');
+  await render(<App />);
+  await fireEvent.press(await screen.findByText('Política de privacidad'));
+  expect(open).toHaveBeenCalledWith('https://juaristech.com/politica-de-privacidad');
+  open.mockRestore();
 });

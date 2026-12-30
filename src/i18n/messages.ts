@@ -29,6 +29,7 @@ export type Messages = {
   positionTime: (time: string) => string;
   unknownDirection: string;
   source: string;
+  privacy: string;
 };
 
 export const messages: Record<Language, Messages> = {
@@ -60,7 +61,8 @@ export const messages: Record<Language, Messages> = {
     bus: (id) => `Autobús ${id}`,
     positionTime: (time) => `Posición de las ${time}`,
     unknownDirection: 'Sentido desconocido',
-    source: 'Datos: Consorcio de Transportes de Bizkaia · CC BY 4.0 · modificados',
+    source: 'App no oficial · Datos: Consorcio de Transportes de Bizkaia · CC BY 4.0 · modificados',
+    privacy: 'Política de privacidad',
   },
   eu: {
     chooseLine: 'Aukeratu linea bat',
@@ -90,7 +92,8 @@ export const messages: Record<Language, Messages> = {
     bus: (id) => `${id} autobusa`,
     positionTime: (time) => `Posizioaren ordua: ${time}`,
     unknownDirection: 'Norabide ezezaguna',
-    source: 'Datuak: Bizkaiko Garraio Partzuergoa · CC BY 4.0 · eraldatuak',
+    source: 'Aplikazio ez-ofiziala · Datuak: Bizkaiko Garraio Partzuergoa · CC BY 4.0 · eraldatuak',
+    privacy: 'Pribatutasun-politika',
   },
 };
 

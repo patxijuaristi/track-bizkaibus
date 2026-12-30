@@ -1,4 +1,4 @@
-# Bizkaibus Mapa
+# Buses Bizkaia en vivo
 
 A simple Android app: choose a Bizkaibus line and see where its buses are on a map.
 
@@ -47,7 +47,7 @@ Never commit API keys. `.env` files and signing keys are ignored by Git.
 
 The signing certificate and the Google Maps key are kept outside the repo, in `~/.config/track-bizkaibus`. Anyone can extract the key from an APK, so it must be restricted in Google Cloud to:
 
-- the package `com.patxijuaristi.bizkaibustracking` with the SHA-1 of the signing certificate, and
+- the package `com.patxijuaristi.bizkaibustracking` with the SHA-1 of the signing certificate, and also with the SHA-1 of the certificate that Google Play signs with, and
 - the "Maps SDK for Android" API.
 
 ## Build the APK
@@ -57,6 +57,8 @@ You need JDK 17 or later and the Android SDK (`ANDROID_HOME`).
 1. `npm run create-keystore` creates the certificate, only once, and prints its SHA-1. Back up the folder: without the certificate, installed apps cannot be updated.
 2. Put the Maps key in `GOOGLE_MAPS_API_KEY=` in `~/.config/track-bizkaibus/secrets.env`.
 3. `npm run build-apk` leaves the APK in `dist/`.
+
+`npm run build-play` also leaves the bundle (`.aab`) for Google Play. The texts, images and form answers for the store are in [`store/`](store/).
 
 For a new release, increase `version` and `android.versionCode` in `app.json`.
 

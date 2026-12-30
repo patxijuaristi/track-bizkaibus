@@ -159,7 +159,7 @@ export function LoadingScreen({ message, done, onFinished }: Props) {
           </View>
         </View>
         <Text style={styles.title}>
-          Bizkaibus <Text style={styles.titleAccent}>Mapa</Text>
+          Buses Bizkaia <Text style={styles.titleAccent}>en vivo</Text>
         </Text>
         <Text style={styles.message}>{message}</Text>
       </LinearGradient>
