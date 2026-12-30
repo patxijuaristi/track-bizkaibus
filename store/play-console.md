@@ -6,7 +6,6 @@ Play Console changes often, so names and places may differ a little.
 
 - Publish the section in [`privacy-policy-section.md`](privacy-policy-section.md) on the website. Google checks that the policy names the app.
 - Build with `npm run build-play`. Upload the `.aab` file in `dist/`, not the `.apk`.
-- Take 4 to 8 screenshots with the app installed from the APK, not in Expo Go: map with several buses, selected bus with its route, line list with favourites, search.
 
 ## 2. Create the app
 
@@ -57,6 +56,7 @@ The developer is responsible for these answers. They follow [what Google says th
 
 - Texts: [`listing.md`](listing.md), in Spanish and Basque.
 - Icon: `icon-512.png`. Feature graphic: `feature-graphic.png`.
+- Screenshots: `screenshots/es-ES` and `screenshots/eu-ES`, in order. Upload the same five images as phone, 7-inch tablet and 10-inch tablet screenshots (1440 × 2560).
 - Category: Maps & Navigation.
 - A public contact email is required. Personal accounts also show the developer's legal name and country.
 - EU trader status: Google asks for it. The developer has to decide; a trader's contact details are public.

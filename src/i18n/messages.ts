@@ -28,6 +28,7 @@ export type Messages = {
   bus: (id: string) => string;
   positionTime: (time: string) => string;
   unknownDirection: string;
+  about: string;
   source: string;
   privacy: string;
 };
@@ -61,7 +62,9 @@ export const messages: Record<Language, Messages> = {
     bus: (id) => `Autobús ${id}`,
     positionTime: (time) => `Posición de las ${time}`,
     unknownDirection: 'Sentido desconocido',
-    source: 'App no oficial · Datos: Consorcio de Transportes de Bizkaia · CC BY 4.0 · modificados',
+    about: 'Sobre la app',
+    source:
+      'App no oficial, sin relación con Bizkaibus ni con ninguna entidad pública.\n\nDatos: Consorcio de Transportes de Bizkaia, con licencia CC BY 4.0, modificados.',
     privacy: 'Política de privacidad',
   },
   eu: {
@@ -92,7 +95,9 @@ export const messages: Record<Language, Messages> = {
     bus: (id) => `${id} autobusa`,
     positionTime: (time) => `Posizioaren ordua: ${time}`,
     unknownDirection: 'Norabide ezezaguna',
-    source: 'Aplikazio ez-ofiziala · Datuak: Bizkaiko Garraio Partzuergoa · CC BY 4.0 · eraldatuak',
+    about: 'Aplikazioari buruz',
+    source:
+      'Aplikazio ez-ofiziala, Bizkaibusekin eta erakunde publikoekin loturarik gabea.\n\nDatuak: Bizkaiko Garraio Partzuergoa, CC BY 4.0 lizentziarekin, eraldatuak.',
     privacy: 'Pribatutasun-politika',
   },
 };

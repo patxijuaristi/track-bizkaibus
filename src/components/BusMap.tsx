@@ -30,13 +30,16 @@ export function BusMap(props: Props) {
   const [ready, setReady] = useState(false);
   const [showsMe, setShowsMe] = useState(false);
   const [locating, setLocating] = useState(false);
+  const [loads, setLoads] = useState(0);
   const framed = useRef<string | null>(null);
 
   // Same object between renders, because the map moves its camera on every change.
   // It also keeps Google's logo out from under the panel, as its terms require.
+  // One pixel more or less each time the map loads makes it place the logo again: in the
+  // installed app it was missing after the first time.
   const padding = useMemo(
-    () => ({ top: topInset, right: 0, bottom: bottomInset, left: 0 }),
-    [topInset, bottomInset],
+    () => ({ top: topInset, right: 0, bottom: bottomInset + (loads % 2), left: 0 }),
+    [topInset, bottomInset, loads],
   );
 
   // Frame the buses once per chosen line, so refreshes don't undo the user's zoom,
@@ -88,6 +91,7 @@ export function BusMap(props: Props) {
         initialRegion={BIZKAIA}
         mapPadding={padding}
         onMapReady={() => setReady(true)}
+        onMapLoaded={() => setLoads((count) => count + 1)}
         onPress={(event) => {
           // Pressing a marker is also reported as a press on the map.
           if (event.nativeEvent.action !== 'marker-press') onSelectBus(null);
