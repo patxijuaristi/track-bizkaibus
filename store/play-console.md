@@ -18,9 +18,21 @@ Play Console changes often, so names and places may differ a little.
 Google Play signs the app again with its own certificate, so **without this step the map is blank for everyone who installs it from Google Play**.
 
 1. Upload the `.aab` to internal testing. Accept Play App Signing.
-2. In the app signing page, copy the SHA-1 of the **app signing key certificate**, not the one of the upload key.
-3. In Google Cloud, open the Maps key and add another Android restriction: the same package with that SHA-1. Keep the existing one, which the APK uses.
-4. Install the app from the internal test link and check the map.
+2. In the app bundle explorer, open the version, go to downloads and get the signed, universal APK.
+3. List all its certificates: `apksigner verify --print-certs -v <file>.apk` (in the Android SDK, `build-tools/37.0.0` or later). The app signing page may not show all of them.
+4. In Google Cloud, open the Maps key and add an Android restriction for each SHA-1 below, all with the package `com.patxijuaristi.bizkaibustracking`. Save.
+5. Wait 5 to 10 minutes, force stop the app installed from the internal test link, open it and check the map.
+
+The key needs these four entries:
+
+| Certificate | Used by | SHA-1 |
+| --- | --- | --- |
+| Ours (upload key) | The APK built here | `2D:2A:5A:BC:D0:7E:02:36:03:FD:81:0D:53:B5:A7:F0:0D:DC:22:79` |
+| Google, v3.0 signer | Google Play, Android 16 and earlier | `D3:23:B2:23:12:87:84:D6:E7:26:82:C8:D3:E1:A3:5C:8C:97:CD:21` |
+| Google, classic | Google Play, Android 17 and later | `42:5E:97:02:75:BF:C5:8D:0E:A3:DD:1F:FE:99:7E:5E:17:CC:99:97` |
+| Google, post-quantum | Google Play, Android 17 and later | `DB:B5:B6:3A:59:87:73:5A:48:1A:83:9F:0B:90:DC:6D:F5:AD:36:0A` |
+
+Certificate fingerprints are not secret. If the map is blank only in the Google Play version, check these entries first.
 
 ## 4. App content forms
 
